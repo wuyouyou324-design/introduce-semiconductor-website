@@ -198,4 +198,17 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     fireEvent.click(lightBtn);
     expect(screen.getByText(/光照開啟/)).toBeDefined();
   });
+
+  it('interacts with hero silicon logic stage and switches gates/inputs', () => {
+    render(<App />);
+    expect(screen.getByRole('img', { name: '1 XOR 0 = 1' })).toBeDefined();
+
+    const andGateBtn = screen.getByRole('button', { name: 'AND' });
+    fireEvent.click(andGateBtn);
+    expect(screen.getByRole('img', { name: '1 AND 0 = 0' })).toBeDefined();
+
+    const inBBtn = screen.getByRole('button', { name: /IN B/i });
+    fireEvent.click(inBBtn);
+    expect(screen.getByRole('img', { name: '1 AND 1 = 1' })).toBeDefined();
+  });
 });
