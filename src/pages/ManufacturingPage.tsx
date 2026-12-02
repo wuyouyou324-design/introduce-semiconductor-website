@@ -4,6 +4,7 @@ import { useLanguage } from '../app/useLanguage';
 import { ManufacturingVisualizer } from '../components/ManufacturingVisualizer';
 import type { ManufacturingStepId } from '../components/manufacturing/ManufacturingStepVisuals';
 import './ContentPages.css';
+import styles from './ManufacturingPage.module.css';
 
 const stepIds: ManufacturingStepId[] = [
   'purification',
@@ -30,30 +31,30 @@ export function ManufacturingPage() {
         <p>{t.mfgDesc}</p>
       </section>
       <div className="content-container">
-        <section className="process-panel" id="wafer">
-          <div className="process-list" role="tablist" aria-label={t.mfgTabList}>
+        <section className={styles.processWorkbench} id="wafer">
+          <div className={styles.processList} role="tablist" aria-label={t.mfgTabList}>
             {steps.map(([number, title], index) => (
               <button
                 type="button"
                 role="tab"
                 aria-selected={active === index}
-                className={active === index ? 'active' : ''}
+                className={`${styles.processTabBtn} ${active === index ? styles.processTabActive : ''}`}
                 key={number}
                 onClick={() => setActive(index)}
               >
-                <span>{number}</span>
-                {title}
+                <span className={styles.processTabNum}>{number}</span>
+                <span>{title}</span>
               </button>
             ))}
           </div>
-          <div className="process-detail">
+          <div className={styles.processDetail}>
             <span className="lesson-number">{step[0]}</span>
             <h2>{step[1]}</h2>
             <p>{step[2]}</p>
             <ManufacturingVisualizer stepId={currentStepId} language={language} />
           </div>
         </section>
-        <button type="button" className="back-link process-back-link" onClick={() => navigate('/')}>
+        <button type="button" className={`back-link ${styles.processBackLink}`} onClick={() => navigate('/')}>
           {t.backHome}
         </button>
       </div>

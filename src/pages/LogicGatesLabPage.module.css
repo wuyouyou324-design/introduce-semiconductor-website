@@ -1,0 +1,449 @@
+.labPanel {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 34px);
+  box-shadow: var(--shadow-card);
+  color: var(--text-main);
+}
+
+.gateSelectorTabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.gateSelectorTabs button {
+  min-width: 72px;
+  border: 1px solid var(--border-color);
+  background: var(--section-alt-bg);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.circuitSelectorTabs button {
+  min-width: auto;
+  border-radius: 10px;
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+.gateSelectorTabs button:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.gateSelectorTabs button.selected {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.gateInfoBanner {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--soft-blue-border);
+  border-radius: 12px;
+  background: var(--soft-blue-bg);
+}
+
+.gateInfoBanner h3 {
+  margin: 0 0 6px;
+  color: var(--text-heading);
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+
+.gateInfoBanner p {
+  margin: 0;
+  color: var(--soft-blue-text);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.gateSvgContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0;
+  padding: clamp(18px, 3vw, 26px);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background-color: var(--section-alt-bg);
+  background-image: linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.gateSvgContainer::after {
+  content: 'LIVE SIGNAL PATH';
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  color: var(--text-subtle);
+  font: 600 0.65rem var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.gateSvgContainer svg {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  overflow: visible;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+}
+
+.circuitSvgContainer svg {
+  width: min(100%, 660px);
+}
+
+.logicGateBody {
+  fill: var(--logic-gate-fill);
+  stroke: var(--logic-gate-stroke);
+  stroke-width: 4;
+}
+
+.logicGateLabel {
+  fill: var(--logic-gate-label);
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.labControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0 16px;
+  padding: 16px 18px;
+  background: var(--section-alt-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.labControls label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  gap: 7px;
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.switch {
+  position: relative;
+  width: 64px;
+  height: 44px;
+  border: 1.5px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--control-bg);
+  color: var(--control-text);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  width: 28px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--card-bg);
+  box-shadow: 0 1px 4px rgba(9, 9, 11, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.switchOn {
+  border-color: #0891b2;
+  background: #06b6d4;
+  color: #ffffff;
+}
+
+.switchOn::after {
+  transform: translateX(22px);
+}
+
+.outputBox {
+  min-width: 124px;
+  padding: 11px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--dark-border);
+  border-radius: 12px;
+  background: var(--stage-bg);
+  color: #bae6fd;
+  text-align: center;
+}
+
+.outputBox span {
+  color: #7dd3fc;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.outputBox strong {
+  color: #ffffff;
+  font: 700 1.45rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.circuitOutputBox strong {
+  font-size: 1.12rem;
+}
+
+.formula {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft-blue-heading);
+  text-align: center;
+  background: var(--soft-blue-bg);
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin: 16px 0 22px;
+  border: 1px solid var(--soft-blue-border);
+}
+
+.truthTableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.truthTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.truthTable caption {
+  font-family: var(--sans);
+  font-weight: 700;
+  padding: 12px 16px;
+  color: var(--text-heading);
+  font-size: 0.95rem;
+  text-align: left;
+  background: var(--section-alt-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.truthTable th,
+.truthTable td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 11px 14px;
+}
+
+.truthTable th {
+  background: var(--section-alt-bg);
+  color: var(--text-heading);
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.truthTable td {
+  background: var(--card-bg);
+  color: var(--text-muted);
+}
+
+.truthTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.truthTable tbody tr:hover td {
+  background: var(--section-alt-bg);
+}
+
+.rowActive td {
+  background: var(--accent-soft) !important;
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+/* 4-Bit ALU Controls */
+.fourBitControls {
+  margin: 18px 0;
+  padding: 18px;
+  background: var(--section-alt-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fourBitRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.bitRowLabel {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-heading);
+  min-width: 136px;
+}
+
+.bitButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.bitBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 50px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.bitBtnOn {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.bitLabel {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.bitVal {
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.bitDec {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-blue);
+}
+
+.opModeToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.modeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.modeBtnActive {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.fourBitCalcBadge {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.overflowTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ef4444;
+  font-size: 0.82rem;
+}
+
+.gateSelectorTabs button:focus-visible,
+.switch:focus-visible,
+.bitBtn:focus-visible,
+.modeBtn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .labPanel {
+    padding: 18px 14px;
+  }
+  .gateSelectorTabs:not(.circuitSelectorTabs) button {
+    flex: 1 1 calc(33.333% - 8px);
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .gateSvgContainer {
+    padding: 28px 10px 14px;
+  }
+  .labControls {
+    justify-content: center;
+  }
+  .outputBox {
+    flex: 1 1 100%;
+  }
+}

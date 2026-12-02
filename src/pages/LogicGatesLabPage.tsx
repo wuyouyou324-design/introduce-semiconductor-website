@@ -5,6 +5,7 @@ import { type Language } from '../data/translations';
 import { LabNav } from '../components/lab/LabNav';
 import { IconAlertTriangle, IconPlus, IconMinus } from '../components/ui/Icons';
 import './ContentPages.css';
+import styles from './LogicGatesLabPage.module.css';
 
 type Gate = 'AND' | 'OR' | 'NOT' | 'NAND' | 'NOR' | 'XOR' | 'XNOR';
 const gates: Gate[] = ['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'];
@@ -130,10 +131,10 @@ function GateShapeSvg({ shape, inverted, xor }: Pick<(typeof gateVisuals)[Gate],
   return (
     <>
       {xor && <path d="M 62 25 Q 77 70 62 115" fill="none" stroke="var(--logic-gate-stroke)" strokeWidth="3" />}
-      {shape === 'and' && <path d="M 70 25 L 110 25 A 45 45 0 0 1 110 115 L 70 115 Z" className="logic-gate-body" />}
-      {shape === 'or' && <path d="M 70 25 Q 95 25 140 70 Q 95 115 70 115 Q 85 70 70 25 Z" className="logic-gate-body" />}
-      {shape === 'not' && <polygon points="70,30 130,70 70,110" className="logic-gate-body" />}
-      {inverted && <circle cx={shape === 'and' ? 161 : 146} cy="70" r="6" className="logic-gate-body" />}
+      {shape === 'and' && <path d="M 70 25 L 110 25 A 45 45 0 0 1 110 115 L 70 115 Z" className={styles.logicGateBody} />}
+      {shape === 'or' && <path d="M 70 25 Q 95 25 140 70 Q 95 115 70 115 Q 85 70 70 25 Z" className={styles.logicGateBody} />}
+      {shape === 'not' && <polygon points="70,30 130,70 70,110" className={styles.logicGateBody} />}
+      {inverted && <circle cx={shape === 'and' ? 161 : 146} cy="70" r="6" className={styles.logicGateBody} />}
     </>
   );
 }
@@ -143,17 +144,17 @@ function GateSvg({ gate, a, b, outVal }: { gate: Gate; a: number; b: number; out
   const { outputX: outX1, ...shapeConfig } = gateVisuals[gate];
 
   return (
-    <div className="gate-svg-container">
+    <div className={styles.gateSvgContainer}>
       <svg width="280" height="140" viewBox="0 0 280 140">
         <line x1="20" y1={isUnary ? "70" : "45"} x2="70" y2={isUnary ? "70" : "45"} stroke={a ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} strokeWidth="4" />
         <circle cx="20" cy={isUnary ? "70" : "45"} r="6" fill={a ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} />
-        <text x="30" y={isUnary ? "62" : "37"} fontSize="12" className="logic-gate-label">A={a}</text>
+        <text x="30" y={isUnary ? "62" : "37"} fontSize="12" className={styles.logicGateLabel}>A={a}</text>
 
         {!isUnary && (
           <>
             <line x1="20" y1="95" x2="70" y2="95" stroke={b ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} strokeWidth="4" />
             <circle cx="20" cy="95" r="6" fill={b ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} />
-            <text x="30" y="87" fontSize="12" className="logic-gate-label">B={b}</text>
+            <text x="30" y="87" fontSize="12" className={styles.logicGateLabel}>B={b}</text>
           </>
         )}
 
@@ -161,7 +162,7 @@ function GateSvg({ gate, a, b, outVal }: { gate: Gate; a: number; b: number; out
 
         <line x1={outX1} y1="70" x2="260" y2="70" stroke={outVal ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} strokeWidth="4" />
         <circle cx="260" cy="70" r="6" fill={outVal ? 'var(--logic-gate-active)' : 'var(--logic-gate-inactive)'} />
-        <text x="230" y="62" fontSize="12" className="logic-gate-label">Out={outVal}</text>
+        <text x="230" y="62" fontSize="12" className={styles.logicGateLabel}>Out={outVal}</text>
       </svg>
     </div>
   );
@@ -185,7 +186,7 @@ function CircuitSvg({ circuitType, a, b, cin, fourBitA, fourBitB, subMode }: Cir
     const sum = a ^ b;
     const carry = a & b;
     return (
-      <div className="gate-svg-container circuit-svg-container half-adder-svg-container">
+      <div className={`${styles.gateSvgContainer} ${styles.circuitSvgContainer}`}>
         <svg width="440" height="230" viewBox="0 0 440 230">
           <text x="18" y="20" fontSize="10" fill="var(--logic-gate-inactive)" fontWeight="bold" letterSpacing="1.5">INPUT SPLIT</text>
           <text x="315" y="20" fontSize="10" fill="var(--logic-gate-inactive)" fontWeight="bold" letterSpacing="1.5">OUTPUTS</text>
@@ -231,7 +232,7 @@ function CircuitSvg({ circuitType, a, b, cin, fourBitA, fourBitB, subMode }: Cir
     const cout = and1 | and2;
 
     return (
-      <div className="gate-svg-container circuit-svg-container full-adder-svg-container">
+      <div className={`${styles.gateSvgContainer} ${styles.circuitSvgContainer}`}>
         <svg width="520" height="260" viewBox="0 0 520 260">
           <text x="18" y="20" fontSize="10" fill="var(--logic-gate-inactive)" fontWeight="bold" letterSpacing="1.5">INPUTS</text>
           <text x="430" y="20" fontSize="10" fill="var(--logic-gate-inactive)" fontWeight="bold" letterSpacing="1.5">OUTPUTS</text>
@@ -339,7 +340,7 @@ function CircuitSvg({ circuitType, a, b, cin, fourBitA, fourBitB, subMode }: Cir
     const resultVal = subMode ? valA - valB : valA + valB;
 
     return (
-      <div className="gate-svg-container circuit-svg-container four-bit-adder-svg-container">
+      <div className={`${styles.gateSvgContainer} ${styles.circuitSvgContainer}`}>
         <svg width="580" height="240" viewBox="0 0 580 240">
           <text x="20" y="24" fontSize="12" fill="var(--primary-color)" fontWeight="bold">
             {subMode ? '4-Bit Subtractor (A - B)' : '4-Bit Ripple Carry Adder (A + B)'}
@@ -437,10 +438,10 @@ function CircuitSvg({ circuitType, a, b, cin, fourBitA, fourBitB, subMode }: Cir
         </svg>
 
         {/* 4-bit Calculation equation badge */}
-        <div className="four-bit-calc-badge">
+        <div className={styles.fourBitCalcBadge}>
           <span>{`二進位：${fourBitA.slice().reverse().join('')}₂ (${valA}) ${subMode ? '-' : '+'} ${fourBitB.slice().reverse().join('')}₂ (${valB}) = ${s.slice().reverse().join('')}₂ (${resultVal})`}</span>
           {carries[4] === 1 && !subMode && (
-            <span className="overflow-tag">
+            <span className={styles.overflowTag}>
               <IconAlertTriangle size="1em" aria-hidden="true" /> 溢位 (Carry Out = 1)
             </span>
           )}
@@ -454,7 +455,7 @@ function CircuitSvg({ circuitType, a, b, cin, fourBitA, fourBitB, subMode }: Cir
   const out = Number(!mid);
 
   return (
-    <div className="gate-svg-container circuit-svg-container">
+    <div className={`${styles.gateSvgContainer} ${styles.circuitSvgContainer}`}>
       <svg width="340" height="140" viewBox="0 0 340 140">
         <line x1="20" y1="45" x2="70" y2="45" stroke={a ? activeColor : inactiveColor} strokeWidth="3" />
         <circle cx="20" cy="45" r="5" fill={a ? activeColor : inactiveColor} />
@@ -540,7 +541,7 @@ export function LogicGatesLabPage() {
       </section>
       <div className="content-container">
         <LabNav currentTab="logic-gates" />
-        <section className="lab-panel">
+        <section className={styles.labPanel}>
           {/* Lab Mode Toggle */}
           <div className="gate-tabs lab-mode-tabs" role="tablist">
             <button
@@ -565,14 +566,14 @@ export function LogicGatesLabPage() {
 
           {labMode === 'single' ? (
             <>
-              <div className="gate-tabs" role="tablist" aria-label={t.selectGate}>
+              <div className={styles.gateSelectorTabs} role="tablist" aria-label={t.selectGate}>
                 {gates.map((item) => (
                   <button
                     type="button"
                     key={item}
                     role="tab"
                     aria-selected={gate === item}
-                    className={gate === item ? 'selected' : ''}
+                    className={gate === item ? styles.selected : ''}
                     onClick={() => setGate(item)}
                   >
                     {item}
@@ -580,19 +581,19 @@ export function LogicGatesLabPage() {
                 ))}
               </div>
 
-              <div className="gate-info-banner">
+              <div className={styles.gateInfoBanner}>
                 <h3>{info.name}</h3>
                 <p>{info.desc}</p>
               </div>
 
               <GateSvg gate={gate} a={a} b={b} outVal={currentOutput} />
 
-              <div className="lab-controls">
+              <div className={styles.labControls}>
                 <label>
                   {t.inputA}
                   <button
                     type="button"
-                    className={`switch ${a ? 'on' : ''}`}
+                    className={`${styles.switch} ${a ? styles.switchOn : ''}`}
                     aria-pressed={Boolean(a)}
                     onClick={() => setA(1 - a)}
                   >
@@ -604,7 +605,7 @@ export function LogicGatesLabPage() {
                     {t.inputB}
                     <button
                       type="button"
-                      className={`switch ${b ? 'on' : ''}`}
+                      className={`${styles.switch} ${b ? styles.switchOn : ''}`}
                       aria-pressed={Boolean(b)}
                       onClick={() => setB(1 - b)}
                     >
@@ -612,16 +613,16 @@ export function LogicGatesLabPage() {
                     </button>
                   </label>
                 )}
-                <div className="output-box">
+                <div className={styles.outputBox}>
                   <span>{t.output}</span>
                   <strong>{currentOutput}</strong>
                 </div>
               </div>
-              <p className="formula">
+              <p className={styles.formula}>
                 {unary ? `NOT ${a} = ${currentOutput}` : `${a} ${gate} ${b} = ${currentOutput}`}
               </p>
-              <div className="truth-table-wrapper">
-                <table className="truth-table">
+              <div className={styles.truthTableWrapper}>
+                <table className={styles.truthTable}>
                   <caption>{gate} {t.truthTable}</caption>
                   <thead>
                     <tr>
@@ -644,7 +645,7 @@ export function LogicGatesLabPage() {
             </>
           ) : (
             <>
-              <div className="gate-tabs circuit-mode-tabs" role="tablist" aria-label={t.selectCircuit}>
+              <div className={`${styles.gateSelectorTabs} ${styles.circuitSelectorTabs}`} role="tablist" aria-label={t.selectCircuit}>
                 {circuits.map((item) => {
                   const label = circuitDescriptions[language][item].name;
 
@@ -654,7 +655,7 @@ export function LogicGatesLabPage() {
                       key={item}
                       role="tab"
                       aria-selected={circuitType === item}
-                      className={circuitType === item ? 'selected' : ''}
+                      className={circuitType === item ? styles.selected : ''}
                       onClick={() => setCircuitType(item)}
                     >
                       {label}
@@ -663,7 +664,7 @@ export function LogicGatesLabPage() {
                 })}
               </div>
 
-              <div className="gate-info-banner">
+              <div className={styles.gateInfoBanner}>
                 <h3>{circInfo.name}</h3>
                 <p>{circInfo.desc}</p>
               </div>
@@ -680,58 +681,58 @@ export function LogicGatesLabPage() {
 
               {/* Controls specific to circuit type */}
               {circuitType === '4bit-adder' ? (
-                <div className="four-bit-controls">
-                  <div className="four-bit-row">
-                    <span className="bit-row-label">{isZh ? '輸入 A (4 位元)：' : 'Input A (4-bit):'}</span>
-                    <div className="bit-buttons">
+                <div className={styles.fourBitControls}>
+                  <div className={styles.fourBitRow}>
+                    <span className={styles.bitRowLabel}>{isZh ? '輸入 A (4 位元)：' : 'Input A (4-bit):'}</span>
+                    <div className={styles.bitButtons}>
                       {[3, 2, 1, 0].map((idx) => (
                         <button
                           key={idx}
                           type="button"
-                          className={`bit-btn ${fourBitA[idx] ? 'on' : ''}`}
+                          className={`${styles.bitBtn} ${fourBitA[idx] ? styles.bitBtnOn : ''}`}
                           onClick={() => toggleBitA(idx)}
                         >
-                          <span className="bit-label">A{idx}</span>
-                          <span className="bit-val">{fourBitA[idx]}</span>
+                          <span className={styles.bitLabel}>A{idx}</span>
+                          <span className={styles.bitVal}>{fourBitA[idx]}</span>
                         </button>
                       ))}
                     </div>
-                    <span className="bit-dec">
+                    <span className={styles.bitDec}>
                       = {fourBitA[0] + fourBitA[1] * 2 + fourBitA[2] * 4 + fourBitA[3] * 8}
                     </span>
                   </div>
 
-                  <div className="four-bit-row">
-                    <span className="bit-row-label">{isZh ? '輸入 B (4 位元)：' : 'Input B (4-bit):'}</span>
-                    <div className="bit-buttons">
+                  <div className={styles.fourBitRow}>
+                    <span className={styles.bitRowLabel}>{isZh ? '輸入 B (4 位元)：' : 'Input B (4-bit):'}</span>
+                    <div className={styles.bitButtons}>
                       {[3, 2, 1, 0].map((idx) => (
                         <button
                           key={idx}
                           type="button"
-                          className={`bit-btn ${fourBitB[idx] ? 'on' : ''}`}
+                          className={`${styles.bitBtn} ${fourBitB[idx] ? styles.bitBtnOn : ''}`}
                           onClick={() => toggleBitB(idx)}
                         >
-                          <span className="bit-label">B{idx}</span>
-                          <span className="bit-val">{fourBitB[idx]}</span>
+                          <span className={styles.bitLabel}>B{idx}</span>
+                          <span className={styles.bitVal}>{fourBitB[idx]}</span>
                         </button>
                       ))}
                     </div>
-                    <span className="bit-dec">
+                    <span className={styles.bitDec}>
                       = {fourBitB[0] + fourBitB[1] * 2 + fourBitB[2] * 4 + fourBitB[3] * 8}
                     </span>
                   </div>
 
-                  <div className="op-mode-toggle">
+                  <div className={styles.opModeToggle}>
                     <button
                       type="button"
-                      className={`mode-btn ${!subMode ? 'active' : ''}`}
+                      className={`${styles.modeBtn} ${!subMode ? styles.modeBtnActive : ''}`}
                       onClick={() => setSubMode(false)}
                     >
                       <IconPlus size="1em" aria-hidden="true" /> {isZh ? '加法運算 (Addition)' : 'Addition (+)'}
                     </button>
                     <button
                       type="button"
-                      className={`mode-btn ${subMode ? 'active' : ''}`}
+                      className={`${styles.modeBtn} ${subMode ? styles.modeBtnActive : ''}`}
                       onClick={() => setSubMode(true)}
                     >
                       <IconMinus size="1em" aria-hidden="true" /> {isZh ? '減法運算 (2補數 Subtraction)' : 'Subtraction (-)'}
@@ -739,12 +740,12 @@ export function LogicGatesLabPage() {
                   </div>
                 </div>
               ) : (
-                <div className="lab-controls">
+                <div className={styles.labControls}>
                   <label>
                     {t.inputA}
                     <button
                       type="button"
-                      className={`switch ${a ? 'on' : ''}`}
+                      className={`${styles.switch} ${a ? styles.switchOn : ''}`}
                       aria-pressed={Boolean(a)}
                       onClick={() => setA(1 - a)}
                     >
@@ -755,7 +756,7 @@ export function LogicGatesLabPage() {
                     {t.inputB}
                     <button
                       type="button"
-                      className={`switch ${b ? 'on' : ''}`}
+                      className={`${styles.switch} ${b ? styles.switchOn : ''}`}
                       aria-pressed={Boolean(b)}
                       onClick={() => setB(1 - b)}
                     >
@@ -768,7 +769,7 @@ export function LogicGatesLabPage() {
                       {t.carryIn}
                       <button
                         type="button"
-                        className={`switch ${cin ? 'on' : ''}`}
+                        className={`${styles.switch} ${cin ? styles.switchOn : ''}`}
                         aria-pressed={Boolean(cin)}
                         onClick={() => setCin(1 - cin)}
                       >
@@ -777,7 +778,7 @@ export function LogicGatesLabPage() {
                     </label>
                   )}
 
-                  <div className="output-box circuit-output-box">
+                  <div className={`${styles.outputBox} ${styles.circuitOutputBox}`}>
                     <span>
                       {circuitType === 'half-adder' || circuitType === 'full-adder'
                         ? t.sumCarry
@@ -792,12 +793,12 @@ export function LogicGatesLabPage() {
                 </div>
               )}
 
-              <p className="formula">{circInfo.formula}</p>
+              <p className={styles.formula}>{circInfo.formula}</p>
 
               {/* Truth Tables */}
               {circuitType === 'full-adder' ? (
-                <div className="truth-table-wrapper">
-                  <table className="truth-table">
+                <div className={styles.truthTableWrapper}>
+                  <table className={styles.truthTable}>
                     <caption>{circInfo.name} {t.truthTable}</caption>
                     <thead>
                       <tr>
@@ -814,7 +815,7 @@ export function LogicGatesLabPage() {
                         const cVal = ((x ^ y) & c) | (x & y);
                         const isCurrent = x === a && y === b && c === cin;
                         return (
-                          <tr key={`${x}-${y}-${c}`} className={isCurrent ? 'row-active' : ''}>
+                          <tr key={`${x}-${y}-${c}`} className={isCurrent ? styles.rowActive : ''}>
                             <td>{x}</td>
                             <td>{y}</td>
                             <td>{c}</td>
@@ -827,8 +828,8 @@ export function LogicGatesLabPage() {
                   </table>
                 </div>
               ) : circuitType !== '4bit-adder' ? (
-                <div className="truth-table-wrapper">
-                  <table className="truth-table">
+                <div className={styles.truthTableWrapper}>
+                  <table className={styles.truthTable}>
                     <caption>{circInfo.name} {t.truthTable}</caption>
                     <thead>
                       <tr>
@@ -846,7 +847,7 @@ export function LogicGatesLabPage() {
                         const carry = x & y;
                         const isCurrent = x === a && y === b;
                         return (
-                          <tr key={`${x}-${y}`} className={isCurrent ? 'row-active' : ''}>
+                          <tr key={`${x}-${y}`} className={isCurrent ? styles.rowActive : ''}>
                             <td>{x}</td>
                             <td>{y}</td>
                             <td>{circuitType === 'half-adder' ? sum : m}</td>

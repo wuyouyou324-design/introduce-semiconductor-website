@@ -1,0 +1,273 @@
+.workbench {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.controlsPane {
+  padding: 28px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.diagramPane {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.controlsPane h2,
+.diagramPane h2,
+.knowledgePanel h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  color: var(--text-heading);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.controlGroup {
+  margin-bottom: 22px;
+}
+
+.controlLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.materialButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.materialBtn {
+  padding: 8px 13px;
+  border-radius: 9px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.materialBtn:hover {
+  border-color: var(--brand-blue);
+}
+
+.materialBtnActive {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.tempSlider {
+  width: 100%;
+  accent-color: var(--brand-blue);
+  cursor: pointer;
+  margin: 6px 0 4px;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightToggle {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.lightOff {
+  background: var(--section-alt-bg);
+  color: var(--text-muted);
+}
+
+.lightOff:hover {
+  border-color: var(--border-strong);
+  color: var(--text-heading);
+}
+
+.lightOn {
+  background: rgba(249, 115, 22, 0.14);
+  color: #ea580c;
+  border-color: rgba(249, 115, 22, 0.55);
+}
+
+:global([data-theme='dark']) .lightOn {
+  color: #fb923c;
+}
+
+/* Unified 3-cell Stats Strip */
+.statsStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  gap: 1px;
+  background-color: var(--border-color);
+}
+
+.statItem {
+  background: var(--page-bg);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  font-weight: 600;
+}
+
+.statValue {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-heading);
+}
+
+.bandSvg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.conductivityWrap {
+  margin-bottom: 12px;
+}
+
+.conductivityLabel {
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+}
+
+.conductivityTrack {
+  width: 100%;
+  height: 10px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.conductivityFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.conductivityDesc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.knowledgePanel {
+  padding: 28px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.knowledgeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.knowledgeItem {
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.knowledgeItem h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0 0 8px;
+}
+
+.knowledgeItem p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.materialBtn:focus-visible,
+.lightToggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .workbench {
+    grid-template-columns: 1fr;
+  }
+  .controlsPane {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 720px) {
+  .knowledgeGrid {
+    grid-template-columns: 1fr;
+  }
+  .controlsPane,
+  .diagramPane,
+  .knowledgePanel {
+    padding: 20px;
+  }
+}

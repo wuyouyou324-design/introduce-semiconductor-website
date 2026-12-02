@@ -9,6 +9,7 @@ import {
   IconLightbulb,
 } from '../components/ui/Icons';
 import './ContentPages.css';
+import styles from './TransistorLabPage.module.css';
 
 type TransistorType = 'nmos' | 'pmos';
 type LabSubTab = 'single-fet' | 'cmos-inverter';
@@ -91,9 +92,9 @@ export function TransistorLabPage() {
         </div>
 
         {activeTab === 'single-fet' ? (
-          <div className="transistor-layout">
+          <div className={styles.workbench}>
             {/* Controls */}
-            <div className="transistor-controls-card">
+            <div className={styles.controlsPane}>
               <h2>{isZh ? <><IconSliders size="1em" aria-hidden="true" /> 電晶體偏壓控制</> : <><IconSliders size="1em" aria-hidden="true" /> Biasing Controls</>}</h2>
 
               <div className="param-group">
@@ -156,22 +157,22 @@ export function TransistorLabPage() {
                 />
               </div>
 
-              <div className="state-status-indicator">
-                <span className="status-label">{isZh ? '開關狀態：' : 'Switch State:'}</span>
-                <span className={`status-pill ${isConducting ? 'on' : 'off'}`}>
+              <div className={styles.stateStatusIndicator}>
+                <span className={styles.statusLabel}>{isZh ? '開關狀態：' : 'Switch State:'}</span>
+                <span className={`${styles.statusPill} ${isConducting ? styles.statusOn : styles.statusOff}`}>
                   {isConducting
-                    ? (isZh ? <><span className="status-dot on" aria-hidden="true" /> 導通 (Conducting / ON)</> : <><span className="status-dot on" aria-hidden="true" /> ON (Conducting)</>)
-                    : (isZh ? <><span className="status-dot off" aria-hidden="true" /> 截止 (Cut-off / OFF)</> : <><span className="status-dot off" aria-hidden="true" /> OFF (Cut-off)</>)}
+                    ? (isZh ? <><span className={`${styles.statusDot} ${styles.statusDotOn}`} aria-hidden="true" /> 導通 (Conducting / ON)</> : <><span className={`${styles.statusDot} ${styles.statusDotOn}`} aria-hidden="true" /> ON (Conducting)</>)
+                    : (isZh ? <><span className={`${styles.statusDot} ${styles.statusDotOff}`} aria-hidden="true" /> 截止 (Cut-off / OFF)</> : <><span className={`${styles.statusDot} ${styles.statusDotOff}`} aria-hidden="true" /> OFF (Cut-off)</>)}
                 </span>
               </div>
             </div>
 
             {/* Visualizer */}
-            <div className="transistor-visual-card">
+            <div className={styles.visualPane}>
               <h2>{isZh ? <><IconMicroscope size="1em" aria-hidden="true" /> MOSFET 剖面結構與導電通道</> : <><IconMicroscope size="1em" aria-hidden="true" /> MOSFET Cross-Section & Channel</>}</h2>
 
-              <div className="fet-svg-container">
-                <svg viewBox="0 0 540 280" className="fet-cross-svg">
+              <div className={styles.fetSvgContainer}>
+                <svg viewBox="0 0 540 280" className={styles.fetCrossSvg}>
                   {/* Substrate */}
                   <rect
                     x="40"
@@ -182,7 +183,7 @@ export function TransistorLabPage() {
                     fill={fetType === 'nmos' ? '#f8fafc' : '#f1f5f9'}
                     stroke="var(--border-color)"
                     strokeWidth="2"
-                    className="fet-substrate"
+                    className={styles.fetSubstrate}
                   />
                   <text x="240" y="225" fontSize="13" fontWeight="bold" fill="var(--text-muted)">
                     {fetType === 'nmos' ? 'P-type Silicon Substrate' : 'N-type Silicon Well'}
@@ -294,18 +295,18 @@ export function TransistorLabPage() {
               </div>
 
               {/* Status & Live Indicators */}
-              <div className="fet-metrics-bar">
-                <div className="metric-pill">
-                  <span className="label">{isZh ? '通道形成度' : 'Channel Inversion'}</span>
+              <div className={styles.fetMetricsStrip}>
+                <div className={styles.metricCell}>
+                  <span className={styles.metricLabel}>{isZh ? '通道形成度' : 'Channel Inversion'}</span>
                   <strong>{(channelIntensity * 100).toFixed(0)}%</strong>
                 </div>
-                <div className="metric-pill">
-                  <span className="label">{isZh ? '流經電流 I_DS' : 'Current I_DS'}</span>
+                <div className={styles.metricCell}>
+                  <span className={styles.metricLabel}>{isZh ? '流經電流 I_DS' : 'Current I_DS'}</span>
                   <strong>{currentMa.toFixed(2)} mA</strong>
                 </div>
-                <div className="metric-pill">
-                  <span className="label">{isZh ? '等效開關' : 'Equivalent Switch'}</span>
-                  <strong className={isConducting ? 'color-on' : 'color-off'}>
+                <div className={styles.metricCell}>
+                  <span className={styles.metricLabel}>{isZh ? '等效開關' : 'Equivalent Switch'}</span>
+                  <strong className={isConducting ? styles.colorOn : styles.colorOff}>
                     {isConducting ? (isZh ? '通電導通 (1)' : 'Closed (1)') : (isZh ? '斷開 (0)' : 'Open (0)')}
                   </strong>
                 </div>
@@ -314,61 +315,61 @@ export function TransistorLabPage() {
           </div>
         ) : (
           /* CMOS Inverter Lab */
-          <div className="cmos-layout">
-            <div className="cmos-controls-card">
+          <div className={styles.workbench}>
+            <div className={styles.controlsPane}>
               <h2>{isZh ? <><IconSliders size="1em" aria-hidden="true" /> CMOS 輸入訊號切換</> : <><IconSliders size="1em" aria-hidden="true" /> CMOS Input Signal</>}</h2>
-              <p>
+              <p className={styles.controlsIntro}>
                 {isZh
                   ? 'CMOS 由一顆 PMOS（接高電位 Vdd）與一顆 NMOS（接低電位 GND）串聯而成。'
                   : 'CMOS is composed of a PMOS (pull-up to Vdd) and an NMOS (pull-down to GND).'}
               </p>
 
-              <div className="cmos-input-toggle">
+              <div className={styles.cmosInputToggle}>
                 <button
                   type="button"
-                  className={`input-btn ${cmosInput === 0 ? 'active' : ''}`}
+                  className={`${styles.inputBtn} ${cmosInput === 0 ? styles.inputBtnActive : ''}`}
                   onClick={() => setCmosInput(0)}
                 >
-                  <span className="btn-bin">0</span>
-                  <span className="btn-txt">{isZh ? '輸入低電位 (0V / GND)' : 'Low (0V / GND)'}</span>
+                  <span className={styles.btnBin}>0</span>
+                  <span className={styles.btnTxt}>{isZh ? '輸入低電位 (0V / GND)' : 'Low (0V / GND)'}</span>
                 </button>
                 <button
                   type="button"
-                  className={`input-btn ${cmosInput === 1 ? 'active' : ''}`}
+                  className={`${styles.inputBtn} ${cmosInput === 1 ? styles.inputBtnActive : ''}`}
                   onClick={() => setCmosInput(1)}
                 >
-                  <span className="btn-bin">1</span>
-                  <span className="btn-txt">{isZh ? '輸入高電位 (1.8V / Vdd)' : 'High (1.8V / Vdd)'}</span>
+                  <span className={styles.btnBin}>1</span>
+                  <span className={styles.btnTxt}>{isZh ? '輸入高電位 (1.8V / Vdd)' : 'High (1.8V / Vdd)'}</span>
                 </button>
               </div>
 
-              <div className="cmos-truth-box">
-                <div className="row">
+              <div className={styles.cmosTruthBox}>
+                <div className={styles.truthRow}>
                   <span>{isZh ? 'PMOS 上拉管：' : 'PMOS Pull-Up:'}</span>
-                  <strong className={cmosInput === 0 ? 'color-on' : 'color-off'}>
+                  <strong className={cmosInput === 0 ? styles.colorOn : styles.colorOff}>
                     {cmosInput === 0 ? (isZh ? '導通 (ON)' : 'ON') : (isZh ? '截止 (OFF)' : 'OFF')}
                   </strong>
                 </div>
-                <div className="row">
+                <div className={styles.truthRow}>
                   <span>{isZh ? 'NMOS 下拉管：' : 'NMOS Pull-Down:'}</span>
-                  <strong className={cmosInput === 1 ? 'color-on' : 'color-off'}>
+                  <strong className={cmosInput === 1 ? styles.colorOn : styles.colorOff}>
                     {cmosInput === 1 ? (isZh ? '導通 (ON)' : 'ON') : (isZh ? '截止 (OFF)' : 'OFF')}
                   </strong>
                 </div>
-                <div className="row result">
+                <div className={`${styles.truthRow} ${styles.truthRowResult}`}>
                   <span>{isZh ? '最終輸出訊號 (Vout)：' : 'Output Signal (Vout):'}</span>
-                  <strong className="color-out">
+                  <strong className={styles.colorOut}>
                     {cmosInput === 0 ? '1 (Vdd 1.8V)' : '0 (GND 0V)'}
                   </strong>
                 </div>
               </div>
             </div>
 
-            <div className="cmos-circuit-card">
+            <div className={styles.visualPane}>
               <h2>{isZh ? <><IconZap size="1em" aria-hidden="true" /> 互補導通電路動態圖解</> : <><IconZap size="1em" aria-hidden="true" /> Complementary Operation Diagram</>}</h2>
 
-              <div className="cmos-svg-wrapper">
-                <svg viewBox="0 0 420 320" className="cmos-svg">
+              <div className={styles.cmosSvgWrapper}>
+                <svg viewBox="0 0 420 320" className={styles.cmosSvg}>
                   {/* VDD Top Rail */}
                   <line x1="160" y1="30" x2="260" y2="30" stroke="#ef4444" strokeWidth="4" />
                   <text x="270" y="35" fontSize="13" fontWeight="bold" fill="#ef4444">VDD (+1.8V)</text>
@@ -432,10 +433,13 @@ export function TransistorLabPage() {
                 </svg>
               </div>
 
-              <div className="cmos-explanation-pill">
-                <IconLightbulb size="1em" aria-hidden="true" /> {isZh
-                  ? '核心機密：當 Vin=0 時，只有 PMOS 導通將輸出拉至 1；當 Vin=1 時，只有 NMOS 導通將輸出接地至 0。兩者永遠不會同時導通，因此靜態無漏電流，這正是 CMOS 成為全球晶片霸主的核心技術！'
-                  : 'Key Insight: At Vin=0, only PMOS conducts to pull output high. At Vin=1, only NMOS conducts to pull output low. They are never on at the same time, ensuring near-zero static power consumption!'}
+              <div className={styles.cmosExplanationPill}>
+                <IconLightbulb size="1em" aria-hidden="true" />
+                <span>
+                  {isZh
+                    ? '核心機密：當 Vin=0 時，只有 PMOS 導通將輸出拉至 1；當 Vin=1 時，只有 NMOS 導通將輸出接地至 0。兩者永遠不會同時導通，因此靜態無漏電流，這正是 CMOS 成為全球晶片霸主的核心技術！'
+                    : 'Key Insight: At Vin=0, only PMOS conducts to pull output high. At Vin=1, only NMOS conducts to pull output low. They are never on at the same time, ensuring near-zero static power consumption!'}
+                </span>
               </div>
             </div>
           </div>

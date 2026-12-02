@@ -14,6 +14,7 @@ import {
   IconLightbulb,
 } from '../components/ui/Icons';
 import './ContentPages.css';
+import styles from './WaferYieldLabPage.module.css';
 
 import type { ComponentType, SVGProps } from 'react';
 
@@ -207,27 +208,27 @@ export function WaferYieldLabPage() {
         <LabNav currentTab="wafer-yield" />
 
         {/* Presets Bar */}
-        <section className="wafer-presets-section">
-          <span className="presets-label">{isZh ? <><IconRocket size="1em" aria-hidden="true" /> 快速載入晶片範例：</> : <><IconRocket size="1em" aria-hidden="true" /> Quick Load Presets:</>}</span>
-          <div className="presets-grid">
+        <section className={styles.presetsSection}>
+          <span className={styles.presetsLabel}>{isZh ? <><IconRocket size="1em" aria-hidden="true" /> 快速載入晶片範例：</> : <><IconRocket size="1em" aria-hidden="true" /> Quick Load Presets:</>}</span>
+          <div className={styles.presetsGrid}>
             {PRESETS.map((p) => (
               <button
                 key={p.nameEn}
                 type="button"
-                className="preset-btn"
+                className={styles.presetBtn}
                 onClick={() => applyPreset(p)}
               >
-                <span className="preset-name"><p.icon size="1em" aria-hidden="true" /> {isZh ? p.nameZh : p.nameEn}</span>
-                <span className="preset-badge">{isZh ? p.badgeZh : p.badgeEn}</span>
+                <span className={styles.presetName}><p.icon size="1em" aria-hidden="true" /> {isZh ? p.nameZh : p.nameEn}</span>
+                <span className={styles.presetBadge}>{isZh ? p.badgeZh : p.badgeEn}</span>
               </button>
             ))}
           </div>
         </section>
 
-        {/* Main interactive grid: Controls on left, Visualization on right */}
-        <div className="wafer-lab-layout">
+        {/* Main interactive workbench: Controls on left, Visualization on right */}
+        <div className={styles.workbench}>
           {/* Controls Panel */}
-          <div className="wafer-controls-card">
+          <div className={styles.controlsPane}>
             <h2>{isZh ? <><IconSliders size="1em" aria-hidden="true" /> 晶圓與晶粒參數設置</> : <><IconSliders size="1em" aria-hidden="true" /> Parameters Setup</>}</h2>
 
             <div className="param-group">
@@ -343,7 +344,7 @@ export function WaferYieldLabPage() {
 
             <button
               type="button"
-              className="reroll-btn"
+              className={styles.rerollBtn}
               onClick={() => setSeed((prev) => prev + 13)}
             >
               <><IconDice size="1em" aria-hidden="true" /> {isZh ? '重新模擬隨機晶圓缺陷分佈' : 'Re-roll Random Defects'}</>
@@ -351,61 +352,61 @@ export function WaferYieldLabPage() {
           </div>
 
           {/* Results & Visualizer Panel */}
-          <div className="wafer-results-card">
+          <div className={styles.resultsPane}>
             <h2>{isZh ? <><IconBarChart size="1em" aria-hidden="true" /> 核心計算與良率統計</> : <><IconBarChart size="1em" aria-hidden="true" /> Calculated Yield Metrics</>}</h2>
 
-            <div className="metrics-summary-grid">
-              <div className="metric-box highlight">
-                <span className="metric-label">{isZh ? '總毛晶粒數 (DPW)' : 'Gross Dies (DPW)'}</span>
-                <span className="metric-value">{dpw}</span>
-                <span className="metric-sub">{isZh ? '整片晶圓可切出總數' : 'Total physical slots'}</span>
+            <div className={styles.metricsStrip}>
+              <div className={`${styles.metricCell} ${styles.metricHighlight}`}>
+                <span className={styles.metricLabel}>{isZh ? '總毛晶粒數 (DPW)' : 'Gross Dies (DPW)'}</span>
+                <span className={styles.metricValue}>{dpw}</span>
+                <span className={styles.metricSub}>{isZh ? '整片晶圓可切出總數' : 'Total physical slots'}</span>
               </div>
 
-              <div className="metric-box success">
-                <span className="metric-label">{isZh ? '預估良率 (Yield)' : 'Estimated Yield'}</span>
-                <span className="metric-value">{(yieldRate * 100).toFixed(1)}%</span>
-                <span className="metric-sub">{isZh ? 'Murphy 良率模型' : "Murphy's Model"}</span>
+              <div className={`${styles.metricCell} ${styles.metricSuccess}`}>
+                <span className={styles.metricLabel}>{isZh ? '預估良率 (Yield)' : 'Estimated Yield'}</span>
+                <span className={styles.metricValue}>{(yieldRate * 100).toFixed(1)}%</span>
+                <span className={styles.metricSub}>{isZh ? 'Murphy 良率模型' : "Murphy's Model"}</span>
               </div>
 
-              <div className="metric-box primary">
-                <span className="metric-label">{isZh ? '良品晶片數 (Good Dies)' : 'Good Usable Dies'}</span>
-                <span className="metric-value">{goodDies}</span>
-                <span className="metric-sub">{isZh ? '可正常出貨晶片' : 'Functional chips'}</span>
+              <div className={`${styles.metricCell} ${styles.metricPrimary}`}>
+                <span className={styles.metricLabel}>{isZh ? '良品晶片數 (Good Dies)' : 'Good Usable Dies'}</span>
+                <span className={styles.metricValue}>{goodDies}</span>
+                <span className={styles.metricSub}>{isZh ? '可正常出貨晶片' : 'Functional chips'}</span>
               </div>
 
-              <div className="metric-box warning">
-                <span className="metric-label">{isZh ? '單顆良品成本' : 'Cost per Good Die'}</span>
-                <span className="metric-value">${costPerGoodDie.toFixed(1)}</span>
-                <span className="metric-sub">{isZh ? '不含後續封裝測試' : 'Unpackaged bare die'}</span>
+              <div className={`${styles.metricCell} ${styles.metricWarning}`}>
+                <span className={styles.metricLabel}>{isZh ? '單顆良品成本' : 'Cost per Good Die'}</span>
+                <span className={styles.metricValue}>${costPerGoodDie.toFixed(1)}</span>
+                <span className={styles.metricSub}>{isZh ? '不含後續封裝測試' : 'Unpackaged bare die'}</span>
               </div>
             </div>
 
             {/* SVG Visualizer */}
-            <div className="wafer-svg-container">
-              <div className="wafer-legend">
-                <span className="legend-item"><span className="dot good" /> {isZh ? '良品晶片' : 'Good Die'}</span>
-                <span className="legend-item"><span className="dot defect" /> {isZh ? '缺陷壞品' : 'Defect Die'}</span>
-                <span className="legend-item"><span className="dot edge" /> {isZh ? '邊緣裁切晶粒' : 'Edge-clipped'}</span>
+            <div className={styles.waferSvgContainer}>
+              <div className={styles.waferLegend}>
+                <span className={styles.legendItem}><span className={`${styles.dot} ${styles.dotGood}`} /> {isZh ? '良品晶片' : 'Good Die'}</span>
+                <span className={styles.legendItem}><span className={`${styles.dot} ${styles.dotDefect}`} /> {isZh ? '缺陷壞品' : 'Defect Die'}</span>
+                <span className={styles.legendItem}><span className={`${styles.dot} ${styles.dotEdge}`} /> {isZh ? '邊緣裁切晶粒' : 'Edge-clipped'}</span>
               </div>
 
-              <div className="wafer-canvas-wrapper">
+              <div className={styles.waferCanvasWrapper}>
                 <svg
                   viewBox={`-${waferDiameter / 2 + 10} -${waferDiameter / 2 + 10} ${waferDiameter + 20} ${waferDiameter + 20}`}
-                  className="wafer-svg"
+                  className={styles.waferSvg}
                 >
                   {/* Wafer Silhouette */}
                   <circle
                     cx="0"
                     cy="0"
                     r={waferDiameter / 2}
-                    className="wafer-disk"
+                    className={styles.waferDisk}
                   />
                   {/* Edge exclusion border */}
                   <circle
                     cx="0"
                     cy="0"
                     r={waferDiameter / 2 - edgeExclusion}
-                    className="wafer-usable-border"
+                    className={styles.waferUsableBorder}
                   />
                   {/* Notch notch on wafer bottom */}
                   <path
@@ -415,9 +416,9 @@ export function WaferYieldLabPage() {
 
                   {/* Render simulated dies */}
                   {simulatedDies.map((die) => {
-                    let fillClass = 'die-edge';
+                    let fillClass = styles.dieEdge;
                     if (die.isInside) {
-                      fillClass = die.hasDefect ? 'die-defect' : 'die-good';
+                      fillClass = die.hasDefect ? styles.dieDefect : styles.dieGood;
                     }
                     return (
                       <rect
@@ -427,7 +428,7 @@ export function WaferYieldLabPage() {
                         width={dieWidth * 0.94}
                         height={dieHeight * 0.94}
                         rx={0.5}
-                        className={`wafer-die ${fillClass}`}
+                        className={`${styles.waferDie} ${fillClass}`}
                       >
                         <title>
                           {die.isInside

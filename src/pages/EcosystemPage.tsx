@@ -15,6 +15,7 @@ import {
   IconBarChart,
 } from '../components/ui/Icons';
 import './ContentPages.css';
+import styles from './EcosystemPage.module.css';
 
 import type { ComponentType, SVGProps } from 'react';
 
@@ -215,21 +216,21 @@ export function EcosystemPage() {
 
       <div className="content-container">
         {/* Interactive Pipeline Step Bar */}
-        <section className="ecosystem-pipeline-section" aria-label={isZh ? '產業鏈階段流程' : 'Supply Chain Pipeline'}>
-          <div className="pipeline-track">
+        <section className={styles.pipelineSection} aria-label={isZh ? '產業鏈階段流程' : 'Supply Chain Pipeline'}>
+          <div className={styles.pipelineTrack}>
             {STAGES.map((stage, idx) => {
               const isSelected = stage.id === selectedStageId;
               return (
                 <button
                   key={stage.id}
                   type="button"
-                  className={`pipeline-node ${isSelected ? 'active' : ''}`}
+                  className={`${styles.pipelineNode} ${isSelected ? styles.pipelineNodeActive : ''}`}
                   onClick={() => setSelectedStageId(stage.id)}
                 >
-                  <span className="node-step">0{idx + 1}</span>
-                  <span className="node-icon" aria-hidden="true"><stage.icon size="1.2em" /></span>
-                  <span className="node-title">{isZh ? stage.nameZh.split(' ')[0] : stage.nameEn.split(' ')[0]}</span>
-                  {idx < STAGES.length - 1 && <span className="node-arrow" aria-hidden="true">→</span>}
+                  <span className={styles.nodeStep}>0{idx + 1}</span>
+                  <span className={styles.nodeIcon} aria-hidden="true"><stage.icon size="1.1em" /></span>
+                  <span className={styles.nodeTitle}>{isZh ? stage.nameZh.split(' ')[0] : stage.nameEn.split(' ')[0]}</span>
+                  {idx < STAGES.length - 1 && <span className={styles.nodeArrow} aria-hidden="true">→</span>}
                 </button>
               );
             })}
@@ -237,44 +238,44 @@ export function EcosystemPage() {
         </section>
 
         {/* Selected Stage Detail Showcase Card */}
-        <div className="stage-detail-card">
-          <div className="stage-header">
-            <span className="stage-icon-big" aria-hidden="true"><selectedStage.icon size="2em" /></span>
-            <div className="stage-title-wrap">
-              <span className="stage-badge">{isZh ? selectedStage.badgeZh : selectedStage.badgeEn}</span>
+        <div className={styles.stageDetailCard}>
+          <div className={styles.stageHeader}>
+            <span className={styles.stageIconBig} aria-hidden="true"><selectedStage.icon size="1.8em" /></span>
+            <div className={styles.stageTitleWrap}>
+              <span className={styles.stageBadge}>{isZh ? selectedStage.badgeZh : selectedStage.badgeEn}</span>
               <h2>{isZh ? selectedStage.nameZh : selectedStage.nameEn}</h2>
-              <p className="stage-summary">{isZh ? selectedStage.summaryZh : selectedStage.summaryEn}</p>
+              <p className={styles.stageSummary}>{isZh ? selectedStage.summaryZh : selectedStage.summaryEn}</p>
             </div>
           </div>
 
-          <div className="stage-grid">
+          <div className={styles.stageGrid}>
             {/* Left Column: Companies & Technology */}
-            <div className="stage-col">
-              <div className="info-sub-box">
+            <div className={styles.stageColLeft}>
+              <div className={styles.infoBlock}>
                 <h4><IconBuilding size="1em" aria-hidden="true" /> {isZh ? '全球核心代表廠商' : 'Global Industry Leaders'}</h4>
-                <div className="company-tags">
+                <div className={styles.companyTags}>
                   {selectedStage.companies.map((c) => (
-                    <span key={c} className="company-pill">{c}</span>
+                    <span key={c} className={styles.companyPill}>{c}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="info-sub-box">
+              <div className={styles.infoBlock}>
                 <h4><IconTarget size="1em" aria-hidden="true" /> {isZh ? '核心技術焦點' : 'Core Technology Focus'}</h4>
                 <p>{isZh ? selectedStage.techFocusZh : selectedStage.techFocusEn}</p>
               </div>
 
-              <div className="info-sub-box">
+              <div className={styles.infoBlock}>
                 <h4><IconDollarSign size="1em" aria-hidden="true" /> {isZh ? '商業模式與利潤結構' : 'Business Model & Margin Profile'}</h4>
-                <p className="margin-text">{isZh ? selectedStage.marginZh : selectedStage.marginEn}</p>
+                <p className={styles.marginText}>{isZh ? selectedStage.marginZh : selectedStage.marginEn}</p>
               </div>
             </div>
 
             {/* Right Column: Deep Insights */}
-            <div className="stage-col">
-              <div className="info-sub-box highlight-box">
+            <div className={styles.stageColRight}>
+              <div className={styles.infoBlock}>
                 <h4><IconSearch size="1em" aria-hidden="true" /> {isZh ? '產業深層洞察與戰略地位' : 'Strategic Insights & Value Chain'}</h4>
-                <ul className="details-list">
+                <ul className={styles.detailsList}>
                   {(isZh ? selectedStage.detailsZh : selectedStage.detailsEn).map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
@@ -285,10 +286,10 @@ export function EcosystemPage() {
         </div>
 
         {/* Global Landscape Matrix Summary Table */}
-        <section className="landscape-matrix-card">
+        <section className={styles.landscapeMatrixCard}>
           <h3><IconBarChart size="1em" aria-hidden="true" /> {isZh ? '半導體六大環節分工對照表' : 'Full Value Chain Comparison Matrix'}</h3>
-          <div className="matrix-table-wrapper">
-            <table className="matrix-table">
+          <div className={styles.matrixTableWrapper}>
+            <table className={styles.matrixTable}>
               <thead>
                 <tr>
                   <th>{isZh ? '環節' : 'Stage'}</th>
@@ -301,14 +302,15 @@ export function EcosystemPage() {
                 {STAGES.map((s, idx) => (
                   <tr
                     key={s.id}
-                    className={s.id === selectedStageId ? 'active-row' : ''}
+                    className={s.id === selectedStageId ? styles.activeRow : ''}
                     onClick={() => setSelectedStageId(s.id)}
-                    style={{ cursor: 'pointer' }}
                   >
-                    <td><strong>0{idx + 1}</strong></td>
+                    <td className={styles.stageStepCell}><strong>0{idx + 1}</strong></td>
                     <td>
-                      <span style={{ marginRight: '6px', display: 'inline-flex', verticalAlign: 'middle' }}><s.icon size="1em" /></span>
-                      <strong>{isZh ? s.nameZh : s.nameEn}</strong>
+                      <span className={styles.stageNameCell}>
+                        <s.icon size="1em" aria-hidden="true" />
+                        {isZh ? s.nameZh : s.nameEn}
+                      </span>
                     </td>
                     <td>{s.companies.slice(0, 2).join(', ')}</td>
                     <td>{isZh ? s.summaryZh : s.summaryEn}</td>

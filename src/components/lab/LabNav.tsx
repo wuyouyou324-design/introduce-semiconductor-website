@@ -1,5 +1,6 @@
 import { useRouter } from '../../app/useRouter';
 import { useLanguage } from '../../app/useLanguage';
+import styles from './LabNav.module.css';
 
 interface LabNavProps {
   currentTab: 'logic-gates' | 'wafer-yield' | 'transistor' | 'band-gap';
@@ -69,16 +70,16 @@ export function LabNav({ currentTab }: LabNavProps) {
   ];
 
   return (
-    <nav className="lab-nav-bar" aria-label={language === 'zh' ? '實驗室導覽' : 'Lab Navigation'}>
-      <div className="lab-nav-list">
+    <nav className={styles.labNavBar} aria-label={language === 'zh' ? '實驗室導覽' : 'Lab Navigation'}>
+      <div className={styles.labNavList}>
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
-            className={`lab-nav-tab ${currentTab === tab.id ? 'active' : ''}`}
+            className={`${styles.labNavTab} ${currentTab === tab.id ? styles.active : ''}`}
             onClick={() => navigate(tab.path)}
           >
-            <span className="tab-icon">{tab.icon}</span>
+            <span className={styles.tabIcon}>{tab.icon}</span>
             {language === 'zh' ? tab.labelZh : tab.labelEn}
           </button>
         ))}

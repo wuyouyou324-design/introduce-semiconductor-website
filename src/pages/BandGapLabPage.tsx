@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { LabNav } from '../components/lab/LabNav';
 import { useLanguage } from '../app/useLanguage';
 import './ContentPages.css';
+import styles from './BandGapLabPage.module.css';
 
 interface Material {
   id: string;
@@ -98,20 +99,20 @@ export function BandGapLabPage() {
       <div className="content-container">
         <LabNav currentTab="band-gap" />
 
-        <div className="band-gap-layout">
+        <div className={styles.workbench}>
           {/* Controls */}
-          <div className="band-gap-controls card">
+          <div className={styles.controlsPane}>
             <h2>{zh ? '控制面板' : 'Controls'}</h2>
 
             {/* Material selector */}
-            <div className="control-group">
-              <label className="control-label">{zh ? '材料選擇' : 'Material'}</label>
-              <div className="material-buttons">
+            <div className={styles.controlGroup}>
+              <label className={styles.controlLabel}>{zh ? '材料選擇' : 'Material'}</label>
+              <div className={styles.materialButtons}>
                 {MATERIALS.map(m => (
                   <button
                     key={m.id}
                     type="button"
-                    className={`material-btn ${matId === m.id ? 'active' : ''}`}
+                    className={`${styles.materialBtn} ${matId === m.id ? styles.materialBtnActive : ''}`}
                     onClick={() => setMatId(m.id)}
                   >
                     {zh ? m.nameZh : m.nameEn}
@@ -121,8 +122,8 @@ export function BandGapLabPage() {
             </div>
 
             {/* Temperature slider */}
-            <div className="control-group">
-              <label className="control-label">
+            <div className={styles.controlGroup}>
+              <label className={styles.controlLabel}>
                 {zh ? `溫度：${tempK} K (${(tempK - 273).toFixed(0)} °C)` : `Temperature: ${tempK} K (${(tempK - 273).toFixed(0)} °C)`}
               </label>
               <input
@@ -131,10 +132,10 @@ export function BandGapLabPage() {
                 max={600}
                 value={tempK}
                 onChange={handleTemp}
-                className="temp-slider"
+                className={styles.tempSlider}
                 aria-label={zh ? '溫度滑桿' : 'Temperature slider'}
               />
-              <div className="slider-labels">
+              <div className={styles.sliderLabels}>
                 <span>0 K</span>
                 <span>300 K</span>
                 <span>600 K</span>
@@ -142,24 +143,24 @@ export function BandGapLabPage() {
             </div>
 
             {/* Light toggle */}
-            <div className="control-group">
-              <label className="control-label">{zh ? '光照激發' : 'Light Excitation'}</label>
+            <div className={styles.controlGroup}>
+              <label className={styles.controlLabel}>{zh ? '光照激發' : 'Light Excitation'}</label>
               <button
                 type="button"
-                className={`light-toggle ${light ? 'on' : 'off'}`}
+                className={`${styles.lightToggle} ${light ? styles.lightOn : styles.lightOff}`}
                 onClick={() => setLight(l => !l)}
                 aria-pressed={light}
               >
                 {light ? (
                   <>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 6 }}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-10-10h2m16 0h2m-3.17-6.83l-1.42 1.42m-9.9 9.9l-1.42 1.42m0-12.72l1.42 1.42m9.9 9.9l1.42 1.42"/>
                     </svg>
                     {zh ? '光照開啟' : 'Light ON'}
                   </>
                 ) : (
                   <>
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 6 }}>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
                     </svg>
                     {zh ? '光照關閉' : 'Light OFF'}
@@ -169,28 +170,28 @@ export function BandGapLabPage() {
             </div>
 
             {/* Stats */}
-            <div className="band-gap-stats">
-              <div className="stat-item">
-                <span className="stat-label">{zh ? '材料類型' : 'Type'}</span>
-                <span className="stat-value" style={{ color: bandColor }}>{matTypeLabel(mat.type)}</span>
+            <div className={styles.statsStrip}>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>{zh ? '材料類型' : 'Type'}</span>
+                <span className={styles.statValue} style={{ color: bandColor }}>{matTypeLabel(mat.type)}</span>
               </div>
-              <div className="stat-item">
-                <span className="stat-label">{zh ? '能帶間隙' : 'Band Gap'}</span>
-                <span className="stat-value">{mat.type === 'conductor' ? 'N/A' : `${gapEv.toFixed(3)} eV`}</span>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>{zh ? '能帶間隙' : 'Band Gap'}</span>
+                <span className={styles.statValue}>{mat.type === 'conductor' ? 'N/A' : `${gapEv.toFixed(3)} eV`}</span>
               </div>
-              <div className="stat-item">
-                <span className="stat-label">{zh ? '激發電子' : 'Excited e⁻'}</span>
-                <span className="stat-value">{excited}%</span>
+              <div className={styles.statItem}>
+                <span className={styles.statLabel}>{zh ? '激發電子' : 'Excited e⁻'}</span>
+                <span className={styles.statValue}>{excited}%</span>
               </div>
             </div>
           </div>
 
           {/* SVG Diagram */}
-          <div className="band-gap-diagram card">
+          <div className={styles.diagramPane}>
             <h2>{zh ? '能帶圖' : 'Band Diagram'}</h2>
             <svg
               viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-              className="band-svg"
+              className={styles.bandSvg}
               aria-label={zh ? '能帶結構圖' : 'Band structure diagram'}
             >
               {/* Conduction band */}
@@ -275,26 +276,26 @@ export function BandGapLabPage() {
             </svg>
 
             {/* Conductivity bar */}
-            <div className="conductivity-bar-wrap">
-              <div className="conductivity-label">{zh ? `導電性：${excited}%` : `Conductivity: ${excited}%`}</div>
-              <div className="conductivity-track">
+            <div className={styles.conductivityWrap}>
+              <div className={styles.conductivityLabel}>{zh ? `導電性：${excited}%` : `Conductivity: ${excited}%`}</div>
+              <div className={styles.conductivityTrack}>
                 <div
-                  className="conductivity-fill"
+                  className={styles.conductivityFill}
                   style={{ width: `${excited}%`, backgroundColor: bandColor }}
                 />
               </div>
             </div>
-            <p className="conductivity-desc">{conductivityDesc()}</p>
+            <p className={styles.conductivityDesc}>{conductivityDesc()}</p>
           </div>
         </div>
 
         {/* Knowledge panel */}
-        <div className="knowledge-panel card">
+        <div className={styles.knowledgePanel}>
           <h2>{zh ? '能帶理論知識' : 'Energy Band Theory'}</h2>
-          <div className="knowledge-grid">
-            <div className="knowledge-item">
+          <div className={styles.knowledgeGrid}>
+            <div className={styles.knowledgeItem}>
               <h3>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 8 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M2 12h20M2 16h16M2 8h12"/>
                 </svg>
                 {zh ? '能帶間隙' : 'Band Gap'}
@@ -303,9 +304,9 @@ export function BandGapLabPage() {
                 ? '價帶頂部到導帶底部之間的能量差。電子需要獲得至少這麼多能量才能導電。'
                 : 'Energy difference between the top of the valence band and bottom of the conduction band. Electrons must acquire at least this energy to conduct.'}</p>
             </div>
-            <div className="knowledge-item">
+            <div className={styles.knowledgeItem}>
               <h3>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 8 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
                 </svg>
                 {zh ? '溫度效應' : 'Temperature Effect'}
@@ -314,9 +315,9 @@ export function BandGapLabPage() {
                 ? '溫度越高，晶格振動越劇烈，能提供給電子的熱能越多，越容易產生電子-電洞對。半導體的能帶間隙通常隨溫度上升而略微縮小。'
                 : 'Higher temperature increases lattice vibrations, providing more thermal energy to electrons, making it easier to generate electron-hole pairs. The band gap slightly decreases with temperature.'}</p>
             </div>
-            <div className="knowledge-item">
+            <div className={styles.knowledgeItem}>
               <h3>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 8 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m-10-10h2m16 0h2m-3.17-6.83l-1.42 1.42m-9.9 9.9l-1.42 1.42m0-12.72l1.42 1.42m9.9 9.9l1.42 1.42"/>
                 </svg>
                 {zh ? '光電效應' : 'Photoelectric Effect'}
@@ -325,9 +326,9 @@ export function BandGapLabPage() {
                 ? '當光子能量 (E=hν) 大於能帶間隙時，可以直接激發電子從價帶躍遷至導帶，這是太陽能電池的工作原理。'
                 : 'When photon energy (E=hν) exceeds the band gap, it can directly excite electrons from valence to conduction band — the principle behind solar cells.'}</p>
             </div>
-            <div className="knowledge-item">
+            <div className={styles.knowledgeItem}>
               <h3>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: 'middle', marginRight: 8 }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>
                 </svg>
                 {zh ? '費米能級' : 'Fermi Level'}

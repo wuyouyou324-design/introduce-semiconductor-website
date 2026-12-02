@@ -3,6 +3,7 @@ import { useRouter } from '../app/useRouter';
 import { useLanguage } from '../app/useLanguage';
 import { IconBookOpen, IconStar, IconTrendingUp } from '../components/ui/Icons';
 import './ContentPages.css';
+import styles from './TimelinePage.module.css';
 
 interface Milestone {
   year: number;
@@ -180,20 +181,20 @@ export function TimelinePage() {
 
       <div className="content-container">
         {/* Timeline Slider Track */}
-        <section className="timeline-slider-section" aria-label={isZh ? '年代時間軸導覽' : 'Timeline Navigator'}>
-          <div className="timeline-nodes-track">
+        <section className={styles.timelineSliderSection} aria-label={isZh ? '年代時間軸導覽' : 'Timeline Navigator'}>
+          <div className={styles.timelineNodesTrack}>
             {MILESTONES.map((item, idx) => {
               const isSelected = idx === selectedIdx;
               return (
                 <button
                   key={item.year}
                   type="button"
-                  className={`timeline-node-btn ${isSelected ? 'active' : ''}`}
+                  className={`${styles.timelineNodeBtn} ${isSelected ? styles.timelineNodeActive : ''}`}
                   onClick={() => setSelectedIdx(idx)}
                 >
-                  <span className="timeline-year">{item.year}</span>
-                  <span className="timeline-dot" />
-                  <span className="timeline-short">{item.titleZh.slice(0, 8)}...</span>
+                  <span className={styles.timelineYear}>{item.year}</span>
+                  <span className={styles.timelineDot} />
+                  <span className={styles.timelineShort}>{item.titleZh.slice(0, 8)}...</span>
                 </button>
               );
             })}
@@ -201,29 +202,29 @@ export function TimelinePage() {
         </section>
 
         {/* Selected Milestone Hero Card */}
-        <div className="milestone-featured-card">
-          <div className="milestone-card-header">
-            <span className="milestone-tag">{isZh ? m.tagZh : m.tagEn}</span>
-            <span className="milestone-year-huge">{m.year}</span>
+        <div className={styles.milestoneCard}>
+          <div className={styles.milestoneCardHeader}>
+            <span className={styles.milestoneTag}>{isZh ? m.tagZh : m.tagEn}</span>
+            <span className={styles.milestoneYearHuge}>{m.year}</span>
             <h2>{isZh ? m.titleZh : m.titleEn}</h2>
-            <div className="milestone-specs-bar">
-              <div className="spec-item">
-                <span className="spec-label">{isZh ? '製程節點尺寸' : 'Process Node'}</span>
+            <div className={styles.milestoneSpecsBar}>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{isZh ? '製程節點尺寸' : 'Process Node'}</span>
                 <strong>{isZh ? m.nodeZh : m.nodeEn}</strong>
               </div>
-              <div className="spec-item">
-                <span className="spec-label">{isZh ? '晶片電晶體數量' : 'Transistor Count'}</span>
-                <strong className="color-transistor">{m.transistorCount}</strong>
+              <div className={styles.specItem}>
+                <span className={styles.specLabel}>{isZh ? '晶片電晶體數量' : 'Transistor Count'}</span>
+                <strong className={styles.colorTransistor}>{m.transistorCount}</strong>
               </div>
             </div>
           </div>
 
-          <div className="milestone-body-grid">
-            <div className="milestone-col">
+          <div className={styles.milestoneBodyGrid}>
+            <div className={styles.milestoneCol}>
               <h4><IconBookOpen size="1em" aria-hidden="true" /> {isZh ? '事件背景與技術突破' : 'Context & Breakthrough'}</h4>
               <p>{isZh ? m.summaryZh : m.summaryEn}</p>
             </div>
-            <div className="milestone-col highlight-col">
+            <div className={styles.milestoneColHighlight}>
               <h4><IconStar size="1em" aria-hidden="true" /> {isZh ? '歷史戰略意義與影響' : 'Historical Significance'}</h4>
               <p>{isZh ? m.significanceZh : m.significanceEn}</p>
             </div>
@@ -231,15 +232,15 @@ export function TimelinePage() {
         </div>
 
         {/* Transistor Density Growth Scale Visualization */}
-        <section className="density-scale-card">
+        <section className={styles.densityScaleCard}>
           <h3><IconTrendingUp size="1em" aria-hidden="true" /> {isZh ? '摩爾定律的驚人指數級躍升' : "Exponential Leap of Moore's Law"}</h3>
-          <p className="scale-desc">
+          <p className={styles.scaleDesc}>
             {isZh
               ? '從 1971 年 Intel 4004 的 2,300 顆電晶體，到 2024 年 NVIDIA Blackwell 的 2,080 億顆電晶體，密度提升超過 9,000 萬倍！若汽車速度也能依摩爾定律提升，現在一秒就能環繞地球 300 圈。'
               : 'From 2,300 transistors in 1971 to 208 billion in 2024—a staggering 90,000,000x jump! If cars improved at this pace, they would circle the Earth 300 times per second.'}
           </p>
 
-          <div className="growth-bars-list">
+          <div className={styles.growthBarsList}>
             {MILESTONES.slice(3).map((item, i) => {
               // Relative logarithm scale for visualization
               const logValues = [3.36, 5.5, 8.6, 9.1, 10.0, 11.3];
@@ -248,15 +249,14 @@ export function TimelinePage() {
               return (
                 <div
                   key={item.year}
-                  className={`growth-bar-row ${item.year === m.year ? 'active-row' : ''}`}
+                  className={`${styles.growthBarRow} ${item.year === m.year ? styles.growthBarActive : ''}`}
                   onClick={() => setSelectedIdx(i + 3)}
-                  style={{ cursor: 'pointer' }}
                 >
-                  <span className="bar-year">{item.year}</span>
-                  <div className="bar-track">
-                    <div className="bar-fill" style={{ width: `${pct}%` }} />
+                  <span className={styles.barYear}>{item.year}</span>
+                  <div className={styles.barTrack}>
+                    <div className={styles.barFill} style={{ width: `${pct}%` }} />
                   </div>
-                  <span className="bar-count">{item.transistorCount}</span>
+                  <span className={styles.barCount}>{item.transistorCount}</span>
                 </div>
               );
             })}

@@ -1,0 +1,304 @@
+.pipelineSection {
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.pipelineTrack {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.pipelineNode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.pipelineNode:hover {
+  border-color: var(--brand-blue);
+  color: var(--text-heading);
+  transform: translateY(-1px);
+}
+
+.pipelineNodeActive {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.nodeStep {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.78;
+}
+
+.nodeIcon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.nodeTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nodeArrow {
+  margin-left: auto;
+  opacity: 0.45;
+  font-size: 0.85rem;
+}
+
+/* Stage Detail Editorial Dossier */
+.stageDetailCard {
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+
+.stageHeader {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 28px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.stageIconBig {
+  color: var(--brand-blue);
+  background: var(--accent-soft);
+  border: 1px solid var(--soft-blue-border);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.stageBadge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--brand-blue);
+  border: 1px solid var(--soft-blue-border);
+}
+
+.stageTitleWrap h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 8px 0 6px;
+}
+
+.stageSummary {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.stageGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+}
+
+.stageColLeft {
+  padding: 24px 28px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stageColRight {
+  padding: 24px 28px;
+  background: var(--section-alt-bg);
+}
+
+.infoBlock h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0 0 10px;
+}
+
+.infoBlock p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.companyTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.companyPill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+}
+
+.marginText {
+  font-weight: 600;
+  color: #10b981 !important;
+}
+
+.detailsList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailsList li {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-main);
+  position: relative;
+  padding-left: 18px;
+}
+
+.detailsList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--brand-blue);
+}
+
+/* Landscape Matrix Table */
+.landscapeMatrixCard {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.landscapeMatrixCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin: 0 0 16px;
+}
+
+.matrixTableWrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.matrixTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.matrixTable th,
+.matrixTable td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.matrixTable th {
+  background: var(--section-alt-bg);
+  font-weight: 700;
+  color: var(--text-heading);
+  font-size: 0.82rem;
+}
+
+.matrixTable tbody tr {
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.matrixTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrixTable tbody tr:hover {
+  background: var(--section-alt-bg);
+}
+
+.activeRow {
+  background: var(--accent-soft) !important;
+}
+
+.stageStepCell {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-blue);
+}
+
+.stageNameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.pipelineNode:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .stageGrid {
+    grid-template-columns: 1fr;
+  }
+  .stageColLeft {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 640px) {
+  .stageHeader,
+  .stageColLeft,
+  .stageColRight,
+  .landscapeMatrixCard {
+    padding: 20px;
+  }
+}

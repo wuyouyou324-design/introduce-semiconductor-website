@@ -1,0 +1,75 @@
+.labNavBar {
+  margin-bottom: 24px;
+  padding: 5px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+}
+
+.labNavList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.labNavTab {
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-subtle);
+  transition: color 0.18s ease;
+}
+
+.labNavTab:hover {
+  background: var(--nav-hover-bg);
+  color: var(--text-heading);
+}
+
+.labNavTab:hover .tabIcon {
+  color: var(--brand-blue);
+}
+
+.labNavTab.active {
+  background: var(--card-bg);
+  color: var(--text-heading);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.labNavTab.active .tabIcon {
+  color: var(--brand-blue);
+}
+
+.labNavTab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .labNavList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .labNavList {
+    grid-template-columns: 1fr;
+  }
+}
