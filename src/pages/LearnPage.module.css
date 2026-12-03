@@ -1,0 +1,504 @@
+.progressDashboard {
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+
+.progressTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.progressEyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-blue);
+  margin-bottom: 6px;
+}
+
+.progressHeadline {
+  margin: 0;
+  font-size: 1.32rem;
+  color: var(--text-heading);
+}
+
+.progressActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.resumeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.resumeBtn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.resetBtn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.resetBtn:hover {
+  border-color: var(--text-heading);
+  color: var(--text-heading);
+}
+
+.progressBarRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #0891b2);
+  transition: width 0.35s ease;
+}
+
+.progressPercent {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-blue);
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Stage Filter Tabs */
+.stageFilterBar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filterTab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.filterTab:hover {
+  border-color: var(--brand-blue);
+  color: var(--text-heading);
+}
+
+.filterTabActive {
+  background: var(--accent-soft);
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.filterCount {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--section-alt-bg);
+  color: var(--text-subtle);
+}
+
+.filterTabActive .filterCount {
+  background: var(--card-bg);
+  color: var(--brand-blue);
+}
+
+/* Stages */
+.stagesWrapper {
+  display: grid;
+  gap: 28px;
+}
+
+.stageSection {
+  padding: 26px 28px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.stageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.stageNumber {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-blue);
+  margin-bottom: 4px;
+}
+
+.stageHeaderCopy h2 {
+  margin: 0 0 6px;
+  font-size: 1.38rem;
+  color: var(--text-heading);
+}
+
+.stageSubtitle {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.stageGoal {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-subtle);
+}
+
+.stageGoal strong {
+  color: var(--text-main);
+}
+
+.stageStatPill {
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+/* Pathway Vertical Track */
+.pathwayList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.pathwayItem {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+}
+
+.railColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nodeBadge {
+  width: 44px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--section-alt-bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text-heading);
+  flex-shrink: 0;
+}
+
+.nodeBadgeDone {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #22c55e;
+  color: #16a34a;
+  font-size: 0.95rem;
+}
+
+[data-theme='dark'] .nodeBadgeDone {
+  color: #4ade80;
+}
+
+.railLine {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  margin: 6px 0;
+  background: var(--border-color);
+}
+
+.pathwayItemDone .railLine {
+  background: rgba(34, 197, 94, 0.45);
+}
+
+.nodeCard {
+  margin-bottom: 14px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--section-alt-bg);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.pathwayItem:last-child .nodeCard {
+  margin-bottom: 0;
+}
+
+.nodeCard:hover {
+  border-color: var(--brand-blue);
+  box-shadow: var(--shadow-card);
+}
+
+.nodeCardLab {
+  background: var(--soft-blue-surface);
+  border-color: var(--soft-blue-border);
+}
+
+.nodeMainBtn {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.nodeMainBtn:focus-visible,
+.completeBtn:focus-visible,
+.quickLabBtn:focus-visible,
+.resumeBtn:focus-visible,
+.resetBtn:focus-visible,
+.filterTab:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.nodeMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.kindBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.kind_lesson {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-heading);
+}
+
+.kind_lab {
+  background: var(--accent-soft);
+  border: 1px solid var(--soft-blue-border);
+  color: var(--brand-blue);
+}
+
+.kind_process {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #b45309;
+}
+
+[data-theme='dark'] .kind_process {
+  color: #fbbf24;
+}
+
+.kind_atlas {
+  background: rgba(8, 145, 178, 0.14);
+  border: 1px solid rgba(8, 145, 178, 0.3);
+  color: var(--accent-cyan);
+}
+
+.durationText {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--text-subtle);
+}
+
+.labHintTag {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.nodeMainBtn h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--text-heading);
+}
+
+.nodeMainBtn p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.nodeActionText {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.nodeSideControls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 16px 18px 16px 0;
+  flex-shrink: 0;
+}
+
+.completeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.completeBtn:hover {
+  border-color: #22c55e;
+  color: var(--text-heading);
+}
+
+.completeBtnActive {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: #22c55e;
+  color: #15803d;
+}
+
+[data-theme='dark'] .completeBtnActive {
+  color: #4ade80;
+}
+
+.quickLabBtn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--soft-blue-border);
+  background: transparent;
+  color: var(--brand-blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quickLabBtn:hover {
+  background: var(--accent-soft);
+}
+
+@media (max-width: 768px) {
+  .progressDashboard,
+  .stageSection {
+    padding: 20px;
+  }
+  .stageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pathwayItem {
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+  }
+  .nodeBadge {
+    width: 38px;
+    height: 30px;
+    font-size: 0.68rem;
+  }
+  .nodeCard {
+    flex-direction: column;
+    gap: 0;
+  }
+  .nodeSideControls {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0 18px 16px;
+  }
+}

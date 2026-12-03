@@ -4,6 +4,7 @@ import App from '../src/App';
 
 beforeEach(() => {
   window.scrollTo = vi.fn();
+  window.localStorage.clear();
   window.history.pushState({}, '', '/');
 });
 
@@ -36,6 +37,53 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     expect(screen.getByRole('heading', { name: '導體、絕緣體與半導體' })).toBeDefined();
     expect(screen.getByText('能量能隙與導電控制')).toBeDefined();
     expect(screen.getByText('← 返回學習列表')).toBeDefined();
+  });
+
+  it('renders three-stage roadmap, filters stages, and persists progress in localStorage', () => {
+    render(<App />);
+    fireEvent.click(screen.getAllByText('學習路徑')[0]);
+
+    expect(screen.getByText('物理與材料基礎')).toBeDefined();
+    expect(screen.getByText('元件開關與數位邏輯')).toBeDefined();
+    expect(screen.getByText('晶圓製造與產業全景')).toBeDefined();
+
+    // Filter to Stage 02
+    fireEvent.click(screen.getByRole('tab', { name: /STAGE 02/ }));
+    expect(screen.getByText('元件開關與數位邏輯')).toBeDefined();
+    expect(screen.queryByText('物理與材料基礎')).toBeNull();
+
+    // Back to All 3 Stages
+    fireEvent.click(screen.getByRole('tab', { name: /全部三階段/ }));
+    const markDoneButtons = screen.getAllByRole('button', { name: /標記完成/ });
+    fireEvent.click(markDoneButtons[0]);
+    expect(screen.getByText('已完成 1 / 12 個學習單元')).toBeDefined();
+
+    // Reset progress
+    fireEvent.click(screen.getByRole('button', { name: '重設進度' }));
+    expect(screen.getByText('準備開始你的半導體三階段探索')).toBeDefined();
+  });
+
+  it('supports article quiz auto-completion, related lab CTA, and next lesson navigation', () => {
+    window.history.pushState({}, '', '/learn/01');
+    render(<App />);
+
+    // Two-column curriculum sidebar and related lab CTA
+    expect(screen.getByRole('complementary', { name: '學習路徑章節目錄' })).toBeDefined();
+    expect(screen.getByRole('button', { name: /前往能帶結構模擬器/ })).toBeDefined();
+
+    // Answer both micro-quiz questions correctly
+    fireEvent.click(screen.getByRole('radio', { name: /因為半導體能透過外部條件精準切換/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /更多價電子獲得能量躍遷至導帶/ }));
+    expect(screen.getByText('2 / 2 答對')).toBeDefined();
+    expect(screen.getByText(/本課觀念檢核全數通過/)).toBeDefined();
+
+    // Navigate to Lesson 02 via Next Lesson button
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '矽晶體與共價鍵' })).toBeDefined();
+
+    // Navigate to Band Gap Lab via related lab CTA or sidebar; test previous lesson navigation
+    fireEvent.click(screen.getByRole('button', { name: /上一課/ }));
+    expect(screen.getByRole('heading', { name: '導體、絕緣體與半導體' })).toBeDefined();
   });
 
   it('navigates to logic gates lab page and can switch to wafer yield lab', () => {

@@ -39,9 +39,9 @@ export const translations = {
     coreConceptAnalysis: '核心概念解析',
     
     // Learn Page
-    learnEyebrow: '學習路徑 · 基礎核心',
+    learnEyebrow: '學習路徑 · 三階段貫穿式地圖',
     learnTitle: '半導體基礎學習',
-    learnDesc: '用四個概念建立理解晶片的地基，最後看懂電晶體為何能成為數位世界的開關。',
+    learnDesc: '從物理材料、電晶體開關到晶圓製造與產業全景，透過三階段 12 個單元串起閱讀、互動實驗與觀念檢核。',
     transistorEyebrow: '核心概念',
     transistorTitle: '電晶體：用電流控制電流',
     transistorDesc: '電晶體可以把小訊號放大，也可以像開關一樣在 0 與 1 之間快速切換。數十億顆電晶體組合起來，就能執行手機、電腦和 AI 系統的運算。',
@@ -162,9 +162,9 @@ export const translations = {
     coreConceptAnalysis: 'Core Concept Analysis',
     
     // Learn Page
-    learnEyebrow: 'Learning Path · Core Basics',
+    learnEyebrow: 'Learning Path · 3-Stage Roadmap',
     learnTitle: 'Semiconductor Basics',
-    learnDesc: 'Build the foundation for understanding chips with four concepts, and finally see why transistors can be the switches of the digital world.',
+    learnDesc: 'Progress through 3 stages and 12 modules—connecting semiconductor physics, MOSFET switching, interactive simulators, and chip fabrication.',
     transistorEyebrow: 'Core Concept',
     transistorTitle: 'Transistor: Controlling Current with Current',
     transistorDesc: 'A transistor can amplify small signals or switch rapidly between 0 and 1 like a switch. Billions of transistors combined can execute computations for phones, computers, and AI systems.',
