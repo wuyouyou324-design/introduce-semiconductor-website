@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from '../app/useRouter';
 import { useLanguage } from '../app/useLanguage';
 import { getArticleById, learnArticles } from '../data/learnArticles';
@@ -28,6 +28,7 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
   const { language, t } = useLanguage();
   const zh = language === 'zh';
   const article = getArticleById(articleId);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
 
   const {
     completedCount,
@@ -110,45 +111,67 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
                 <div className={styles.sidebarProgressFill} style={{ width: `${percent}%` }} />
               </div>
 
-              <nav className={styles.sidebarNav}>
-                {learningStages.map((stage) => (
-                  <div key={stage.id} className={styles.sidebarStageGroup}>
-                    <div className={styles.sidebarStageLabel}>
-                      <span>{stage.number}</span>
-                      <span>{stage[language].title}</span>
-                    </div>
-                    <ul className={styles.sidebarStepList}>
-                      {stage.steps.map((step) => {
-                        const isCurrent = step.id === article.id;
-                        const stepDone = isCompleted(step.id);
-                        return (
-                          <li key={step.id}>
-                            <button
-                              type="button"
-                              aria-current={isCurrent ? 'page' : undefined}
-                              className={`${styles.sidebarStepBtn} ${isCurrent ? styles.sidebarStepCurrent : ''}`}
-                              onClick={() => navigate(step.route)}
-                            >
-                              <span className={`${styles.sidebarDot} ${stepDone ? styles.sidebarDotDone : ''}`}>
-                                {stepDone ? '✓' : step.code}
-                              </span>
-                              <span className={styles.sidebarStepTitle}>{step[language].title}</span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </nav>
-
               <button
                 type="button"
-                className={styles.sidebarRoadmapBtn}
-                onClick={() => navigate('/learn')}
+                className={styles.sidebarMobileToggle}
+                aria-expanded={mobileTocOpen}
+                onClick={() => setMobileTocOpen((open) => !open)}
               >
-                {zh ? '查看完整三階段路線圖' : 'View Full 3-Stage Roadmap'}
+                <span>{zh ? '課程章節目錄' : 'Lesson Directory'}</span>
+                <span className={styles.sidebarToggleIcon} aria-hidden="true">
+                  {mobileTocOpen ? '▴' : '▾'}
+                </span>
               </button>
+
+              <div
+                className={`${styles.sidebarCollapsible} ${mobileTocOpen ? styles.sidebarCollapsibleOpen : ''}`}
+              >
+                <nav className={styles.sidebarNav}>
+                  {learningStages.map((stage) => (
+                    <div key={stage.id} className={styles.sidebarStageGroup}>
+                      <div className={styles.sidebarStageLabel}>
+                        <span>{stage.number}</span>
+                        <span>{stage[language].title}</span>
+                      </div>
+                      <ul className={styles.sidebarStepList}>
+                        {stage.steps.map((step) => {
+                          const isCurrent = step.id === article.id;
+                          const stepDone = isCompleted(step.id);
+                          return (
+                            <li key={step.id}>
+                              <button
+                                type="button"
+                                aria-current={isCurrent ? 'page' : undefined}
+                                className={`${styles.sidebarStepBtn} ${isCurrent ? styles.sidebarStepCurrent : ''}`}
+                                onClick={() => {
+                                  navigate(step.route);
+                                  setMobileTocOpen(false);
+                                }}
+                              >
+                                <span className={`${styles.sidebarDot} ${stepDone ? styles.sidebarDotDone : ''}`}>
+                                  {stepDone ? '✓' : step.code}
+                                </span>
+                                <span className={styles.sidebarStepTitle}>{step[language].title}</span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                </nav>
+
+                <button
+                  type="button"
+                  className={styles.sidebarRoadmapBtn}
+                  onClick={() => {
+                    navigate('/learn');
+                    setMobileTocOpen(false);
+                  }}
+                >
+                  {zh ? '查看完整三階段路線圖' : 'View Full 3-Stage Roadmap'}
+                </button>
+              </div>
             </div>
           </aside>
 

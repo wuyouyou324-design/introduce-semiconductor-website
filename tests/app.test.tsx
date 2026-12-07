@@ -206,7 +206,8 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     expect(screen.getByRole('heading', { name: '半導體產業鏈與分工全景圖' })).toBeDefined();
 
     // Click on EDA & IP stage
-    const edaNode = screen.getByText(/EDA 軟體/);
+    expect(screen.getByRole('button', { name: /終端應用/ })).toBeDefined();
+    const edaNode = screen.getByRole('button', { name: /EDA 與 IP/ });
     fireEvent.click(edaNode);
     expect(screen.getAllByText(/Synopsys \(新思科技\)/)[0]).toBeDefined();
     expect(screen.getByText(/產業最上游/)).toBeDefined();
@@ -217,12 +218,26 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     const timelineButtons = screen.getAllByText('摩爾定律時間軸');
     fireEvent.click(timelineButtons[0]);
     expect(screen.getByRole('heading', { name: '摩爾定律與半導體演進時間軸' })).toBeDefined();
+    expect(screen.getByText('台積電創立')).toBeDefined();
 
     // Click on 1971 node (use getAllByText and pick the timeline-year button)
     const node1971 = screen.getAllByText('1971')[0];
     fireEvent.click(node1971);
     expect(screen.getByRole('heading', { name: /Intel 4004/ })).toBeDefined();
     expect(screen.getAllByText('2,300 顆')[0]).toBeDefined();
+
+    // Switch to English and verify timeline short label is localized
+    fireEvent.click(screen.getByRole('button', { name: /切換語言 \/ Switch Language/i }));
+    expect(screen.getByText('TSMC Founded')).toBeDefined();
+  });
+
+  it('toggles mobile lesson directory in LearnArticlePage', () => {
+    window.history.pushState({}, '', '/learn/01');
+    render(<App />);
+    const dirToggle = screen.getByRole('button', { name: /課程章節目錄/ });
+    expect(dirToggle.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(dirToggle);
+    expect(dirToggle.getAttribute('aria-expanded')).toBe('true');
   });
 
   it('navigates to band gap simulator lab and interacts with materials and light', () => {

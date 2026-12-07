@@ -8,6 +8,8 @@ import styles from './TimelinePage.module.css';
 interface Milestone {
   year: number;
   era: string;
+  shortZh: string;
+  shortEn: string;
   titleZh: string;
   titleEn: string;
   nodeZh: string;
@@ -25,6 +27,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 1947,
     era: '1940s',
+    shortZh: '首顆電晶體',
+    shortEn: '1st Transistor',
     titleZh: '貝爾實驗室誕生第一顆鍺電晶體',
     titleEn: 'First Point-Contact Transistor at Bell Labs',
     nodeZh: '宏觀手工組裝 (毫米級)',
@@ -40,6 +44,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 1958,
     era: '1950s',
+    shortZh: '積體電路 IC',
+    shortEn: 'First IC',
     titleZh: '積體電路 (IC) 的誕生',
     titleEn: 'Invention of the Integrated Circuit (IC)',
     nodeZh: '鍺晶片整合 (毫米級)',
@@ -55,6 +61,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 1965,
     era: '1960s',
+    shortZh: '摩爾定律',
+    shortEn: "Moore's Law",
     titleZh: '高登·摩爾提出「摩爾定律」',
     titleEn: 'Gordon Moore Formulates Moore\'s Law',
     nodeZh: '平面矽製程 (約 30 微米)',
@@ -70,6 +78,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 1971,
     era: '1970s',
+    shortZh: 'Intel 4004',
+    shortEn: 'Intel 4004',
     titleZh: 'Intel 4004：全球第一顆微處理器',
     titleEn: 'Intel 4004: First Commercial Microprocessor',
     nodeZh: '10,000 奈米 (10 微米)',
@@ -85,6 +95,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 1987,
     era: '1980s',
+    shortZh: '台積電創立',
+    shortEn: 'TSMC Founded',
     titleZh: '張忠謀創立台積電，開創純晶圓代工',
     titleEn: 'Morris Chang Founds TSMC & Pure-Play Foundry',
     nodeZh: '3,000 奈米 (3 微米)',
@@ -100,6 +112,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 2007,
     era: '2000s',
+    shortZh: 'HKMG 閘極',
+    shortEn: 'HKMG Gate',
     titleZh: 'HKMG 高介電金屬閘極攻克漏電危機',
     titleEn: 'HKMG Conquers Gate Leakage Barrier (45nm)',
     nodeZh: '45 奈米 (45nm)',
@@ -115,6 +129,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 2011,
     era: '2010s',
+    shortZh: 'FinFET 3D',
+    shortEn: '3D FinFET',
     titleZh: '胡正明教授發明 FinFET 3D 鰭式電晶體商用',
     titleEn: 'FinFET 3D Transistors Enter Mass Production (22nm)',
     nodeZh: '22 奈米 / 16 奈米',
@@ -130,6 +146,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 2019,
     era: '2010s',
+    shortZh: 'EUV 微影',
+    shortEn: 'EUV Litho',
     titleZh: 'ASML EUV 極紫外光微影量產 (7nm / 5nm)',
     titleEn: 'EUV Extreme Ultraviolet Commercialization (7nm/5nm)',
     nodeZh: '7 奈米 / 5 奈米',
@@ -145,6 +163,8 @@ const MILESTONES: Milestone[] = [
   {
     year: 2024,
     era: '2020s',
+    shortZh: '2nm GAA',
+    shortEn: '2nm GAA',
     titleZh: '2nm GAA 環繞閘極與 CoWoS 先進封裝時代',
     titleEn: '2nm GAA Nanosheets & CoWoS Chiplet Era',
     nodeZh: '2 奈米 (N2) / 埃米世代',
@@ -189,12 +209,13 @@ export function TimelinePage() {
                 <button
                   key={item.year}
                   type="button"
+                  aria-pressed={isSelected}
                   className={`${styles.timelineNodeBtn} ${isSelected ? styles.timelineNodeActive : ''}`}
                   onClick={() => setSelectedIdx(idx)}
                 >
                   <span className={styles.timelineYear}>{item.year}</span>
                   <span className={styles.timelineDot} />
-                  <span className={styles.timelineShort}>{item.titleZh.slice(0, 8)}...</span>
+                  <span className={styles.timelineShort}>{isZh ? item.shortZh : item.shortEn}</span>
                 </button>
               );
             })}

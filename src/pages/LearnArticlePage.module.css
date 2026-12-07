@@ -60,6 +60,9 @@
 }
 
 .sidebarCard {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 104px);
   padding: 18px;
   border-radius: 16px;
   background: var(--card-bg);
@@ -91,11 +94,40 @@
 }
 
 .sidebarProgressTrack {
+  flex-shrink: 0;
   height: 6px;
   border-radius: 999px;
   background: var(--section-alt-bg);
   overflow: hidden;
   margin-bottom: 16px;
+}
+
+.sidebarMobileToggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--section-alt-bg);
+  color: var(--text-heading);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sidebarToggleIcon {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.sidebarCollapsible {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
 }
 
 .sidebarProgressFill {
@@ -108,11 +140,16 @@
 .sidebarNav {
   display: grid;
   gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
 }
 
 .sidebarStageGroup {
   display: grid;
   gap: 6px;
+  min-width: 0;
 }
 
 .sidebarStageLabel {
@@ -135,14 +172,20 @@
   padding: 0;
   display: grid;
   gap: 4px;
+  min-width: 0;
+}
+
+.sidebarStepList li {
+  min-width: 0;
 }
 
 .sidebarStepBtn {
   width: 100%;
+  min-width: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
-  padding: 7px 9px;
+  padding: 8px 9px;
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
@@ -170,6 +213,7 @@
   flex-shrink: 0;
   min-width: 28px;
   height: 20px;
+  margin-top: 1px;
   padding: 0 5px;
   border-radius: 6px;
   display: inline-flex;
@@ -194,12 +238,15 @@
 }
 
 .sidebarStepTitle {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .sidebarRoadmapBtn {
+  flex-shrink: 0;
   width: 100%;
   margin-top: 16px;
   padding: 9px 12px;
@@ -406,6 +453,7 @@
 }
 
 .heroCompleteBtn:focus-visible,
+.sidebarMobileToggle:focus-visible,
 .sidebarStepBtn:focus-visible,
 .sidebarRoadmapBtn:focus-visible,
 .glossaryChip:focus-visible,
@@ -421,7 +469,24 @@
   }
   .articleSidebar {
     position: static;
-    order: 2;
+    order: -1;
+  }
+  .sidebarCard {
+    max-height: none;
+  }
+  .sidebarMobileToggle {
+    display: flex;
+  }
+  .sidebarCollapsible {
+    display: none;
+  }
+  .sidebarCollapsibleOpen {
+    display: flex;
+    margin-top: 14px;
+  }
+  .sidebarNav {
+    overflow-y: visible;
+    padding-right: 0;
   }
   .articleMain {
     max-width: none;

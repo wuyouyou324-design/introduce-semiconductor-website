@@ -26,6 +26,8 @@ type IconComponent = ComponentType<SVGProps<SVGSVGElement> & { size?: number | s
 interface StageData {
   id: EcosystemStageId;
   icon: IconComponent;
+  shortNameZh: string;
+  shortNameEn: string;
   nameZh: string;
   nameEn: string;
   badgeZh: string;
@@ -45,6 +47,8 @@ const STAGES: StageData[] = [
   {
     id: 'eda-ip',
     icon: IconMonitor,
+    shortNameZh: 'EDA 與 IP',
+    shortNameEn: 'EDA & IP',
     nameZh: 'EDA 軟體與矽智財 (IP)',
     nameEn: 'EDA Software & IP Cores',
     badgeZh: '產業最上游 · 數位藍圖',
@@ -70,6 +74,8 @@ const STAGES: StageData[] = [
   {
     id: 'fabless',
     icon: IconCpu,
+    shortNameZh: 'IC 設計',
+    shortNameEn: 'Fabless',
     nameZh: '無晶圓廠 IC 設計 (Fabless)',
     nameEn: 'Fabless IC Design',
     badgeZh: '演算法與大腦 · 架構創新',
@@ -95,6 +101,8 @@ const STAGES: StageData[] = [
   {
     id: 'equipment',
     icon: IconSettings,
+    shortNameZh: '設備與材料',
+    shortNameEn: 'Equipment',
     nameZh: '半導體設備與關鍵材料',
     nameEn: 'Equipment & Materials',
     badgeZh: '物理極限工程 · 核心設備',
@@ -120,6 +128,8 @@ const STAGES: StageData[] = [
   {
     id: 'foundry',
     icon: IconFactory,
+    shortNameZh: '晶圓代工',
+    shortNameEn: 'Foundry',
     nameZh: '晶圓代工製造 (Foundry)',
     nameEn: 'Dedicated Foundry Fabrication',
     badgeZh: '原子級奈米雕刻 · 重資本樞紐',
@@ -145,6 +155,8 @@ const STAGES: StageData[] = [
   {
     id: 'osat',
     icon: IconPackage,
+    shortNameZh: '封裝測試',
+    shortNameEn: 'OSAT',
     nameZh: '封裝測試與先進封裝 (OSAT)',
     nameEn: 'OSAT & Advanced Packaging',
     badgeZh: '後摩爾時代救星 · 2.5D/3D 異質整合',
@@ -170,6 +182,8 @@ const STAGES: StageData[] = [
   {
     id: 'end-devices',
     icon: IconRocket,
+    shortNameZh: '終端應用',
+    shortNameEn: 'End Systems',
     nameZh: '終端系統與 AI 應用 (End Devices)',
     nameEn: 'End Systems & Applications',
     badgeZh: '數位文明終端 · 價值兌現',
@@ -224,13 +238,13 @@ export function EcosystemPage() {
                 <button
                   key={stage.id}
                   type="button"
+                  aria-pressed={isSelected}
                   className={`${styles.pipelineNode} ${isSelected ? styles.pipelineNodeActive : ''}`}
                   onClick={() => setSelectedStageId(stage.id)}
                 >
                   <span className={styles.nodeStep}>0{idx + 1}</span>
-                  <span className={styles.nodeIcon} aria-hidden="true"><stage.icon size="1.1em" /></span>
-                  <span className={styles.nodeTitle}>{isZh ? stage.nameZh.split(' ')[0] : stage.nameEn.split(' ')[0]}</span>
-                  {idx < STAGES.length - 1 && <span className={styles.nodeArrow} aria-hidden="true">→</span>}
+                  <span className={styles.nodeIcon} aria-hidden="true"><stage.icon size="1.05em" /></span>
+                  <span className={styles.nodeTitle}>{isZh ? stage.shortNameZh : stage.shortNameEn}</span>
                 </button>
               );
             })}
