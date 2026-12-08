@@ -42,7 +42,10 @@ export function LessonDiagram({ articleId, language }: LessonDiagramProps) {
     },
   };
 
-  const info = meta[articleId] ?? meta['01'];
+  const info = meta[articleId];
+  if (!info) {
+    return null;
+  }
 
   return (
     <figure className={styles.diagramCard}>

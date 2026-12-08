@@ -64,16 +64,16 @@ export const learningStages: LearningStage[] = [
         relatedLabRoute: '/lab/band-gap',
         zh: {
           title: '導體、絕緣體與半導體',
-          description: '認識能帶與能隙（Band Gap），了解為什麼晶片不能只用銅或玻璃製造。',
-          duration: '4 分鐘',
+          description: '從能帶分裂、費米能階到寬能隙材料（SiC / GaN），徹底看懂為什麼晶片不能只用銅或玻璃製造。',
+          duration: '8 分鐘',
           badge: '核心課程',
           actionLabel: '閱讀第 01 課',
           labHint: '搭配：能帶結構模擬器'
         },
         en: {
           title: 'Conductors, Insulators, and Semiconductors',
-          description: 'Learn Energy Band Theory and why chips cannot be built from pure copper or glass alone.',
-          duration: '4 min',
+          description: 'Explore band splitting, Fermi levels, and wide-bandgap materials (SiC / GaN) to see why chips need tunable gaps.',
+          duration: '8 min',
           badge: 'Core Lesson',
           actionLabel: 'Read Lesson 01',
           labHint: 'Lab: Band Gap Simulator'
@@ -107,16 +107,16 @@ export const learningStages: LearningStage[] = [
         relatedLabRoute: '/manufacturing',
         zh: {
           title: '矽晶體與共價鍵',
-          description: '揭開矽原子四價鍵結與 9N 超純單晶晶格的穩定秘密。',
-          duration: '4 分鐘',
+          description: '解析矽的四價晶格、9N–11N 超純單晶、(100) 晶面取向與原生 SiO₂ 氧化層為何讓矽稱霸半導體界。',
+          duration: '8 分鐘',
           badge: '核心課程',
           actionLabel: '閱讀第 02 課',
           labHint: '延伸：柴氏拉晶製程'
         },
         en: {
           title: 'Silicon Crystals and Covalent Bonds',
-          description: 'Explore silicon’s four valence electrons and ultra-pure diamond cubic lattice.',
-          duration: '4 min',
+          description: 'Examine tetrahedral covalent lattices, 9N–11N purity, (100) wafer planes, and why thermal SiO₂ crowned silicon.',
+          duration: '8 min',
           badge: 'Core Lesson',
           actionLabel: 'Read Lesson 02',
           labHint: 'Next: Crystal Growth Fab'
@@ -129,15 +129,15 @@ export const learningStages: LearningStage[] = [
         route: '/learn/03',
         zh: {
           title: 'P 型與 N 型半導體',
-          description: '摻入微量硼或磷，精準創造自由電子與電洞兩種導電載子。',
-          duration: '4 分鐘',
+          description: '從百萬分之一摻雜數量級、質量作用定律到漂移與擴散電流，理解載子如何被精準調控。',
+          duration: '9 分鐘',
           badge: '核心課程',
           actionLabel: '閱讀第 03 課'
         },
         en: {
           title: 'P-type and N-type Semiconductors',
-          description: 'See how trace boron or phosphorus doping engineers free electrons and holes.',
-          duration: '4 min',
+          description: 'Master ppm-scale doping, the mass-action law, and drift vs. diffusion currents behind carrier engineering.',
+          duration: '9 min',
           badge: 'Core Lesson',
           actionLabel: 'Read Lesson 03'
         }
@@ -165,15 +165,15 @@ export const learningStages: LearningStage[] = [
         route: '/learn/04',
         zh: {
           title: 'PN 接面與二極體',
-          description: 'P 型與 N 型接合形成耗盡區，實現電流單向通行的電子止逆閥。',
-          duration: '5 分鐘',
+          description: '深入耗盡區與內建電場、Shockley 指數導通曲線、逆向崩潰保護與 LED / 太陽能光電效應。',
+          duration: '9 分鐘',
           badge: '核心課程',
           actionLabel: '閱讀第 04 課'
         },
         en: {
           title: 'PN Junction and Diode',
-          description: 'Discover how depletion regions form a one-way electrical valve.',
-          duration: '5 min',
+          description: 'Analyze depletion barriers, Shockley exponential conduction, reverse breakdown, and LED / solar optoelectronics.',
+          duration: '9 min',
           badge: 'Core Lesson',
           actionLabel: 'Read Lesson 04'
         }
@@ -187,16 +187,16 @@ export const learningStages: LearningStage[] = [
         relatedLabRoute: '/lab/transistor',
         zh: {
           title: 'MOSFET：數位世界的微型開關',
-          description: '認識閘極電場如何感應出通道，讓微小訊號控制 0 與 1 的開關切換。',
-          duration: '5 分鐘',
+          description: '一次搞懂反轉通道、截止／線性／飽和工作區、CMOS 動態功耗與 Planar → FinFET → GAAFET 微縮演進。',
+          duration: '10 分鐘',
           badge: '核心課程',
           actionLabel: '閱讀第 05 課',
           labHint: '搭配：MOSFET 與 CMOS 模擬器'
         },
         en: {
           title: 'MOSFET: The Microscopic Switch of the Digital World',
-          description: 'Learn how gate electric fields create channels to switch digital 0s and 1s.',
-          duration: '5 min',
+          description: 'Understand inversion channels, cutoff/linear/saturation regions, CMOS power, and Planar to FinFET/GAAFET scaling.',
+          duration: '10 min',
           badge: 'Core Lesson',
           actionLabel: 'Read Lesson 05',
           labHint: 'Lab: Transistor & CMOS'

@@ -35,7 +35,9 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
 
     // Verify we are inside the article view
     expect(screen.getByRole('heading', { name: '導體、絕緣體與半導體' })).toBeDefined();
-    expect(screen.getByText('能量能隙與導電控制')).toBeDefined();
+    expect(screen.getByText('能隙（Band Gap）決定材料的開關潛力')).toBeDefined();
+    expect(screen.getByRole('heading', { name: '常見材料能隙與晶片應用對照表（300 K）' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: '常見迷思破解' })).toBeDefined();
     expect(screen.getByText('← 返回學習列表')).toBeDefined();
   });
 
@@ -71,10 +73,11 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     expect(screen.getByRole('complementary', { name: '學習路徑章節目錄' })).toBeDefined();
     expect(screen.getByRole('button', { name: /前往能帶結構模擬器/ })).toBeDefined();
 
-    // Answer both micro-quiz questions correctly
-    fireEvent.click(screen.getByRole('radio', { name: /因為半導體能透過外部條件精準切換/ }));
-    fireEvent.click(screen.getByRole('radio', { name: /更多價電子獲得能量躍遷至導帶/ }));
-    expect(screen.getByText('2 / 2 答對')).toBeDefined();
+    // Answer all 3 micro-quiz questions correctly
+    fireEvent.click(screen.getByRole('radio', { name: /因為銅的能帶重疊/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /能隙較小導致室溫與高溫下熱激發產生的本徵載子過多/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /因為寬能隙（>3.2 eV）能承受更高的崩潰電場/ }));
+    expect(screen.getByText('3 / 3 答對')).toBeDefined();
     expect(screen.getByText(/本課觀念檢核全數通過/)).toBeDefined();
 
     // Navigate to Lesson 02 via Next Lesson button

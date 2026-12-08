@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useRouter } from '../app/useRouter';
 import { useLanguage } from '../app/useLanguage';
 import { getArticleById, learnArticles } from '../data/learnArticles';
-import { learningStages } from '../data/learningCurriculum';
+import { allRoadmapSteps, learningStages } from '../data/learningCurriculum';
 import { useLearningProgress } from '../features/learning/useLearningProgress';
 import { LessonDiagram } from '../features/learning/LessonDiagram';
 import { ArticleQuiz } from '../features/learning/ArticleQuiz';
@@ -15,9 +15,16 @@ interface LearnArticlePageProps {
 }
 
 function renderInlineMarkdown(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) => {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code key={index} className={styles.inlineCode}>
+          {part.slice(1, -1)}
+        </code>
+      );
     }
     return <span key={index}>{part}</span>;
   });
@@ -66,6 +73,12 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
   const nextArticle =
     currentIndex >= 0 && currentIndex < learnArticles.length - 1
       ? learnArticles[currentIndex + 1]
+      : undefined;
+
+  const currentRoadmapIndex = allRoadmapSteps.findIndex((step) => step.id === article.id);
+  const nextRoadmapStep =
+    currentRoadmapIndex >= 0 && currentRoadmapIndex < allRoadmapSteps.length - 1
+      ? allRoadmapSteps[currentRoadmapIndex + 1]
       : undefined;
 
   const done = isCompleted(article.id);
@@ -180,11 +193,105 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
             <LessonDiagram articleId={article.id} language={language} />
 
             <article className={styles.articleBody}>
-              {content.paragraphs.map((p, idx) => (
-                <p key={idx} className="article-body__paragraph">
-                  {renderInlineMarkdown(p)}
-                </p>
-              ))}
+              {/* In-page Section Quick Jump */}
+              <nav className={styles.sectionNav} aria-label={zh ? '本課段落導覽' : 'Lesson Sections'}>
+                <span className={styles.sectionNavLabel}>{zh ? '本課架構：' : 'In This Lesson:'}</span>
+                <div className={styles.sectionNavChips}>
+                  {content.sections.map((section) => (
+                    <a key={section.id} href={`#${section.id}`} className={styles.sectionNavChip}>
+                      {section.heading}
+                    </a>
+                  ))}
+                  <a href="#lesson-comparison" className={styles.sectionNavChip}>
+                    {zh ? '對照比較表' : 'Comparison Table'}
+                  </a>
+                  <a href="#lesson-misconceptions" className={styles.sectionNavChip}>
+                    {zh ? '常見迷思破解' : 'Mythbusters'}
+                  </a>
+                </div>
+              </nav>
+
+              {/* Structured Sections */}
+              <div className={styles.sectionsStack}>
+                {content.sections.map((section) => (
+                  <section key={section.id} id={section.id} className={styles.lessonSection}>
+                    <h2 className={styles.sectionHeading}>{section.heading}</h2>
+                    {section.paragraphs.map((p, pIdx) => (
+                      <div key={pIdx} className={styles.paragraphBlock}>
+                        {p.split('\n').map((line, lineIdx) => (
+                          <p key={lineIdx} className="article-body__paragraph">
+                            {renderInlineMarkdown(line)}
+                          </p>
+                        ))}
+                      </div>
+                    ))}
+
+                    {section.formula && (
+                      <div className={styles.formulaBox}>
+                        <span className={styles.formulaEyebrow}>
+                          {zh ? 'CORE EQUATION · 核心公式' : 'CORE EQUATION'}
+                        </span>
+                        <code className={styles.formulaExpression}>{section.formula.expression}</code>
+                        <p className={styles.formulaNote}>{section.formula.note}</p>
+                      </div>
+                    )}
+
+                    {section.callout && (
+                      <aside
+                        className={`${styles.calloutBox} ${styles[`callout_${section.callout.type}`]}`}
+                      >
+                        <strong className={styles.calloutTitle}>{section.callout.title}</strong>
+                        <p className={styles.calloutBody}>{renderInlineMarkdown(section.callout.body)}</p>
+                      </aside>
+                    )}
+                  </section>
+                ))}
+              </div>
+
+              {/* Comparison Table */}
+              <section id="lesson-comparison" className={styles.tableSection}>
+                <h2 className={styles.sectionHeading}>{content.comparisonTable.title}</h2>
+                <div className={styles.tableScroll}>
+                  <table className={styles.comparisonTable}>
+                    <thead>
+                      <tr>
+                        {content.comparisonTable.headers.map((header) => (
+                          <th key={header} scope="col">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {content.comparisonTable.rows.map((row, rowIdx) => (
+                        <tr key={rowIdx}>
+                          {row.map((cell, cellIdx) => (
+                            <td key={cellIdx}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              {/* Common Misconceptions */}
+              <section id="lesson-misconceptions" className={styles.misconceptionSection}>
+                <h2 className={styles.sectionHeading}>
+                  {zh ? '常見迷思破解' : 'Common Misconceptions'}
+                </h2>
+                <div className={styles.misconceptionGrid}>
+                  {content.misconceptions.map((item, idx) => (
+                    <div key={idx} className={styles.misconceptionCard}>
+                      <p className={styles.mythLine}>{item.myth}</p>
+                      <p className={styles.realityLine}>
+                        <strong>{zh ? '真相：' : 'Reality: '}</strong>
+                        {item.reality}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
 
               <div className={styles.keyPointsBox}>
                 <h3>
@@ -223,23 +330,32 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
               </div>
             </section>
 
-            {/* Related Lab CTA */}
+            {/* Related Lab CTA + Guided Tasks */}
             <section className={styles.labCtaCard} aria-label={content.relatedLab.title}>
-              <div className={styles.labCtaCopy}>
-                <span className={styles.labCtaBadge}>
-                  <IconSliders size={14} aria-hidden="true" />
-                  {content.relatedLab.badge}
-                </span>
-                <h2>{content.relatedLab.title}</h2>
-                <p>{content.relatedLab.description}</p>
+              <div className={styles.labCtaTop}>
+                <div className={styles.labCtaCopy}>
+                  <span className={styles.labCtaBadge}>
+                    <IconSliders size={14} aria-hidden="true" />
+                    {content.relatedLab.badge}
+                  </span>
+                  <h2>{content.relatedLab.title}</h2>
+                  <p>{content.relatedLab.description}</p>
+                </div>
+                <button
+                  type="button"
+                  className={styles.labCtaBtn}
+                  onClick={() => navigate(content.relatedLab.path)}
+                >
+                  {content.relatedLab.ctaLabel} <span aria-hidden="true">→</span>
+                </button>
               </div>
-              <button
-                type="button"
-                className={styles.labCtaBtn}
-                onClick={() => navigate(content.relatedLab.path)}
-              >
-                {content.relatedLab.ctaLabel} <span aria-hidden="true">→</span>
-              </button>
+              {content.relatedLab.tasks.length > 0 && (
+                <ol className={styles.labTaskList}>
+                  {content.relatedLab.tasks.map((task, idx) => (
+                    <li key={idx}>{task}</li>
+                  ))}
+                </ol>
+              )}
             </section>
 
             {/* End-of-Article Micro-Quiz */}
@@ -282,17 +398,17 @@ export function LearnArticlePage({ articleId }: LearnArticlePageProps) {
                     {nextArticle.number} · {nextArticle[language].title}
                   </strong>
                 </button>
-              ) : (
+              ) : nextRoadmapStep ? (
                 <button
                   type="button"
                   className={`${styles.pagerCard} ${styles.pagerCardNext}`}
-                  onClick={() => navigate('/lab/transistor')}
+                  onClick={() => navigate(nextRoadmapStep.route)}
                 >
-                  <span className={styles.pagerLabel}>{zh ? '下一站實作 →' : 'Next Hands-On Lab →'}</span>
-                  <strong>
-                    {zh ? '進入 MOSFET 與 CMOS 模擬器' : 'Open Transistor & CMOS Lab'}
-                  </strong>
+                  <span className={styles.pagerLabel}>{zh ? '下一站實作 →' : 'Next Hands-On Step →'}</span>
+                  <strong>{nextRoadmapStep[language].title}</strong>
                 </button>
+              ) : (
+                <div className={styles.pagerSpacer} />
               )}
             </nav>
 
