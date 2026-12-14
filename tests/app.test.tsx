@@ -58,7 +58,7 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     fireEvent.click(screen.getByRole('tab', { name: /全部三階段/ }));
     const markDoneButtons = screen.getAllByRole('button', { name: /標記完成/ });
     fireEvent.click(markDoneButtons[0]);
-    expect(screen.getByText('已完成 1 / 12 個學習單元')).toBeDefined();
+    expect(screen.getByText('已完成 1 / 17 個學習單元')).toBeDefined();
 
     // Reset progress
     fireEvent.click(screen.getByRole('button', { name: '重設進度' }));
@@ -276,5 +276,60 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     const inBBtn = screen.getByRole('button', { name: /IN B/i });
     fireEvent.click(inBBtn);
     expect(screen.getByRole('img', { name: '1 AND 1 = 1' })).toBeDefined();
+  });
+
+  it('renders Stage 02 and Stage 03 lessons 06-10 with diagrams, comparison tables, and sequential navigation', () => {
+    window.history.pushState({}, '', '/learn/05');
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'MOSFET：數位世界的微型開關' })).toBeDefined();
+
+    // 05 -> 06
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '從 CMOS 反相器到布林邏輯閘' })).toBeDefined();
+    expect(screen.getByRole('img', { name: 'CMOS NAND 與 NOR 電晶體拓撲對比圖' })).toBeDefined();
+    expect(screen.getByRole('button', { name: /進入邏輯閘實驗室/ })).toBeDefined();
+
+    // 06 -> 07
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '記憶體元件物理：SRAM、DRAM 與 Flash' })).toBeDefined();
+    expect(screen.getByRole('img', { name: '6T SRAM、1T1C DRAM 與浮閘快閃記憶單元結構對比圖' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: '三大半導體記憶體物理結構與特性對比表：SRAM vs DRAM vs NAND Flash' })).toBeDefined();
+
+    // 07 -> 08
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '黃光微影物理：DUV 到 EUV 的解析度極限' })).toBeDefined();
+    expect(screen.getByRole('img', { name: 'DUV 穿透式浸潤微影與 EUV 全反射布拉格光學路徑對比圖' })).toBeDefined();
+
+    // 08 -> 09
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '薄膜沉積、蝕刻與金屬互連' })).toBeDefined();
+    expect(screen.getByRole('img', { name: '薄膜沉積 ALD、各向異性 RIE 蝕刻與銅大馬士革製程示意圖' })).toBeDefined();
+
+    // 09 -> 10
+    fireEvent.click(screen.getByRole('button', { name: /下一課/ }));
+    expect(screen.getByRole('heading', { name: '良率經濟學、先進封裝與 Chiplet 時代' })).toBeDefined();
+    expect(screen.getByRole('img', { name: '單一大晶片光罩極限與 2.5D CoWoS 先進封裝 Chiplet 對比圖' })).toBeDefined();
+    expect(screen.getByRole('button', { name: /進入晶圓良率計算機/ })).toBeDefined();
+    expect(screen.getByRole('button', { name: /下一站實作/ })).toBeDefined();
+  });
+
+  it('completes micro-quiz in new lessons 06 and 10 and records progress', () => {
+    window.history.pushState({}, '', '/learn/06');
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('radio', { name: /PMOS 並聯上拉、NMOS 串聯下拉/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /因為 NAND 只需 4 顆電晶體/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /總負載電容 CL 大幅增加/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /讓所有邏輯閘具備統一高度與電源軌介面/ }));
+    expect(screen.getByText('4 / 4 答對')).toBeDefined();
+    expect(screen.getByText(/本課觀念檢核全數通過/)).toBeDefined();
+
+    // Verify Lesson 10 quiz as well
+    fireEvent.click(screen.getByRole('button', { name: /良率經濟學、先進封裝與 Chiplet 時代/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /因為面積越大，單片晶圓能切的總顆數/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /微影曝光機單次投影掃描的最大光罩成像面積天花板/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /突破單顆光罩面積與低良率限制/ }));
+    expect(screen.getByText('3 / 3 答對')).toBeDefined();
   });
 });

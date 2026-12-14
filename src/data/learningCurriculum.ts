@@ -203,6 +203,50 @@ export const learningStages: LearningStage[] = [
         }
       },
       {
+        id: '06',
+        code: '06',
+        kind: 'lesson',
+        route: '/learn/06',
+        relatedLabRoute: '/lab/logic-gates',
+        zh: {
+          title: '從 CMOS 反相器到布林邏輯閘',
+          description: '解析 PMOS 與 NMOS 互補拓撲對偶、NAND/NOR 之所以成為基礎閘的原理與標準元件庫（Standard Cell）。',
+          duration: '9 分鐘',
+          badge: '核心課程',
+          actionLabel: '閱讀第 06 課',
+          labHint: '搭配：邏輯閘實驗室'
+        },
+        en: {
+          title: 'From CMOS Inverters to Boolean Logic Gates',
+          description: 'Master complementary topology duality, why NAND/NOR are universal gates, and standard cell library design.',
+          duration: '9 min',
+          badge: 'Core Lesson',
+          actionLabel: 'Read Lesson 06',
+          labHint: 'Lab: Logic Gates Lab'
+        }
+      },
+      {
+        id: '07',
+        code: '07',
+        kind: 'lesson',
+        route: '/learn/07',
+        relatedLabRoute: '/lab/logic-gates',
+        zh: {
+          title: '記憶體元件物理：SRAM、DRAM 與 Flash',
+          description: '剖析 6T SRAM 雙穩態、1T1C DRAM 電容刷新機制與 3D NAND 快閃記憶體量子穿隧儲存物理。',
+          duration: '10 分鐘',
+          badge: '核心課程',
+          actionLabel: '閱讀第 07 課'
+        },
+        en: {
+          title: 'Memory Cell Physics: SRAM, DRAM, and Flash',
+          description: 'Analyze 6T SRAM bistability, 1T1C DRAM refresh physics, and 3D NAND quantum tunneling storage mechanisms.',
+          duration: '10 min',
+          badge: 'Core Lesson',
+          actionLabel: 'Read Lesson 07'
+        }
+      },
+      {
         id: 'lab-transistor',
         code: 'LAB 2',
         kind: 'lab',
@@ -276,6 +320,73 @@ export const learningStages: LearningStage[] = [
           duration: '5 min',
           badge: 'Process Visual',
           actionLabel: 'Explore Manufacturing'
+        }
+      },
+      {
+        id: '08',
+        code: '08',
+        kind: 'lesson',
+        route: '/learn/08',
+        relatedLabRoute: '/manufacturing',
+        zh: {
+          title: '黃光微影物理：DUV 到 EUV 的解析度極限',
+          description: '從瑞利準則（Rayleigh Criterion）、193nm 浸潤式微影到 13.5nm EUV 全反射光學與 High-NA 突破。',
+          duration: '9 分鐘',
+          badge: '製程核心',
+          actionLabel: '閱讀第 08 課',
+          labHint: '搭配：晶片製造工藝'
+        },
+        en: {
+          title: 'Photolithography Physics: DUV to EUV Limits',
+          description: 'Explore the Rayleigh criterion, 193nm immersion, 13.5nm EUV reflective optics, and High-NA breakthroughs.',
+          duration: '9 min',
+          badge: 'Process Core',
+          actionLabel: 'Read Lesson 08',
+          labHint: 'Visual: Manufacturing'
+        }
+      },
+      {
+        id: '09',
+        code: '09',
+        kind: 'lesson',
+        route: '/learn/09',
+        relatedLabRoute: '/manufacturing',
+        zh: {
+          title: '薄膜沉積、蝕刻與金屬互連',
+          description: '揭秘 CVD/ALD 原子層沉積、電漿乾蝕刻、銅大馬士革製程與奈米導線 RC 延遲挑戰。',
+          duration: '9 分鐘',
+          badge: '製程核心',
+          actionLabel: '閱讀第 09 課'
+        },
+        en: {
+          title: 'Thin-Film Deposition, Etching & Metal Interconnects',
+          description: 'Uncover CVD/ALD atomic layer deposition, plasma dry etching, copper Damascene, and RC delay bottlenecks.',
+          duration: '9 min',
+          badge: 'Process Core',
+          actionLabel: 'Read Lesson 09'
+        }
+      },
+      {
+        id: '10',
+        code: '10',
+        kind: 'lesson',
+        route: '/learn/10',
+        relatedLabRoute: '/lab/wafer-yield',
+        zh: {
+          title: '良率經濟學、先進封裝與 Chiplet 時代',
+          description: '探討 Poisson/Murphy 良率模型、光罩極限、2.5D CoWoS 矽中介層、HBM 堆疊與小晶片革命。',
+          duration: '10 分鐘',
+          badge: '前沿趨勢',
+          actionLabel: '閱讀第 10 課',
+          labHint: '搭配：晶圓良率計算機'
+        },
+        en: {
+          title: 'Yield Economics, Advanced Packaging & Chiplets',
+          description: 'Examine Poisson/Murphy yield models, reticle limits, 2.5D CoWoS silicon interposers, HBM, and the Chiplet revolution.',
+          duration: '10 min',
+          badge: 'Advanced Trends',
+          actionLabel: 'Read Lesson 10',
+          labHint: 'Lab: Yield Calculator'
         }
       },
       {

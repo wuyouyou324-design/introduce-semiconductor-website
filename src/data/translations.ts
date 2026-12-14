@@ -41,7 +41,7 @@ export const translations = {
     // Learn Page
     learnEyebrow: '學習路徑 · 三階段貫穿式地圖',
     learnTitle: '半導體基礎學習',
-    learnDesc: '從物理材料、電晶體開關到晶圓製造與產業全景，透過三階段 12 個單元串起閱讀、互動實驗與觀念檢核。',
+    learnDesc: '從物理材料、電晶體開關到晶圓製造與產業全景，透過三階段 17 個單元串起閱讀、互動實驗與觀念檢核。',
     transistorEyebrow: '核心概念',
     transistorTitle: '電晶體：用電流控制電流',
     transistorDesc: '電晶體可以把小訊號放大，也可以像開關一樣在 0 與 1 之間快速切換。數十億顆電晶體組合起來，就能執行手機、電腦和 AI 系統的運算。',
@@ -122,6 +122,12 @@ export const translations = {
       ['packaging', '封裝', 'Packaging', '將切割好的晶粒連接外部接腳並包裹保護外殼，以便安裝在電路板上。'],
       ['cmos', '互補式金屬氧化物半導體', 'CMOS', '現代積體電路中最常用的技術，由互補的PMOS與NMOS電晶體組成，耗電量極低。'],
       ['nanometer', '奈米', 'Nanometer (nm)', '十億分之一公尺，半導體製程中用來衡量電晶體閘極尺寸與精細度的單位。'],
+      ['sram', '靜態隨機存取記憶體', 'SRAM', '由 6 顆電晶體組成雙穩態正反器，速度極快且免刷新，常用於 CPU 內建快取（Cache）。'],
+      ['dram', '動態隨機存取記憶體', 'DRAM', '以 1 顆電晶體與 1 顆電容（1T1C）儲存位元，密度高但會漏電，需定期刷新（Refresh）。'],
+      ['nand-flash', '快閃記憶體', 'NAND Flash', '透過量子穿隧將電子囚禁於浮閘或電荷捕捉層的非揮發性記憶體，斷電仍可保存資料。'],
+      ['euv', '極紫外光微影', 'EUV Lithography', '使用 13.5 奈米極紫外光與真空布拉格反射鏡，將奈米級電路印上晶圓的核心微影技術。'],
+      ['deposition', '薄膜沉積', 'Thin-Film Deposition', '透過 PVD、CVD 或原子層沉積（ALD）在晶圓表面逐層生長絕緣層與導電薄膜的製程。'],
+      ['chiplet', '小晶片架構', 'Chiplet', '將大型單一晶片拆分為多個較小晶粒並以先進封裝（如 CoWoS）整合，以提升良率與異質整合彈性。'],
     ]
   },
   en: {
@@ -164,7 +170,7 @@ export const translations = {
     // Learn Page
     learnEyebrow: 'Learning Path · 3-Stage Roadmap',
     learnTitle: 'Semiconductor Basics',
-    learnDesc: 'Progress through 3 stages and 12 modules—connecting semiconductor physics, MOSFET switching, interactive simulators, and chip fabrication.',
+    learnDesc: 'Progress through 3 stages and 17 modules—connecting semiconductor physics, MOSFET switching, interactive simulators, and chip fabrication.',
     transistorEyebrow: 'Core Concept',
     transistorTitle: 'Transistor: Controlling Current with Current',
     transistorDesc: 'A transistor can amplify small signals or switch rapidly between 0 and 1 like a switch. Billions of transistors combined can execute computations for phones, computers, and AI systems.',
@@ -245,6 +251,12 @@ export const translations = {
       ['packaging', 'Packaging', 'Packaging', 'Connecting diced chip dies to external pins and enclosing them in a protective casing for mounting on circuit boards.'],
       ['cmos', 'CMOS', 'CMOS', 'The most widely used technology in modern integrated circuits, consisting of complementary PMOS and NMOS transistors with low power consumption.'],
       ['nanometer', 'Nanometer', 'Nanometer (nm)', 'One billionth of a meter, a unit used in semiconductor manufacturing to measure transistor gate size and precision.'],
+      ['sram', 'SRAM', 'Static RAM (SRAM)', 'A 6-transistor bistable latch memory that requires no refresh and delivers sub-nanosecond speed for CPU caches.'],
+      ['dram', 'DRAM', 'Dynamic RAM (DRAM)', 'A high-density 1T1C capacitor-based memory whose charge leaks over time, requiring periodic refresh cycles.'],
+      ['nand-flash', 'NAND Flash', 'NAND Flash', 'Non-volatile memory that traps electrons via quantum tunneling in floating gates or charge-trap layers, widely stacked in 3D SSDs.'],
+      ['euv', 'EUV Lithography', 'EUV Lithography', 'Extreme ultraviolet (13.5 nm) lithography using vacuum chambers and Mo/Si Bragg mirrors to pattern sub-7nm chips.'],
+      ['deposition', 'Thin-Film Deposition', 'Thin-Film Deposition', 'Processes such as PVD, CVD, and Atomic Layer Deposition (ALD) that grow insulating and conductive layers on wafers.'],
+      ['chiplet', 'Chiplet', 'Chiplet', 'Modular smaller dies combined via advanced packaging (such as CoWoS) to overcome reticle limits and maximize wafer yield.'],
     ]
   }
 };
