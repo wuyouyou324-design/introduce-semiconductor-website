@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from '../../app/useRouter';
 import { useLanguage } from '../../app/useLanguage';
 import { useTheme } from '../../app/useTheme';
+import { SiteSearch } from '../../features/search/SiteSearch';
 import './Header.css';
 
 export function Header() {
@@ -71,6 +72,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          <SiteSearch />
           <button
             type="button"
             className="theme-toggle-btn"

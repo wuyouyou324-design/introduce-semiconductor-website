@@ -132,6 +132,32 @@ describe('Introduce Semiconductor Website Comprehensive Tests', () => {
     expect(screen.getAllByText('半導體啟蒙基地')[0]).toBeDefined();
   });
 
+  it('searches courses, glossary terms, and labs and navigates to the selected result', () => {
+    render(<App />);
+    const openSearch = () => fireEvent.click(screen.getByRole('button', { name: '全站搜尋' }));
+    const search = (query: string) => {
+      fireEvent.change(screen.getByRole('searchbox', { name: '搜尋課程、術語與實驗室' }), {
+        target: { value: query },
+      });
+    };
+
+    openSearch();
+    search('MOSFET');
+    fireEvent.click(screen.getByRole('button', { name: /MOSFET.*課程/ }));
+    expect(screen.getByRole('heading', { name: 'MOSFET：數位世界的微型開關' })).toBeDefined();
+
+    openSearch();
+    search('摻雜');
+    fireEvent.click(screen.getByRole('button', { name: '摻雜, 術語' }));
+    expect(screen.getByRole('heading', { name: '半導體詞彙表' })).toBeDefined();
+    expect(screen.getByRole('heading', { name: '摻雜' })).toBeDefined();
+
+    openSearch();
+    search('晶圓良率計算機');
+    fireEvent.click(screen.getByRole('button', { name: /晶圓良率與晶粒成本計算機.*實驗室/ }));
+    expect(screen.getByRole('heading', { name: '晶圓良率與晶粒計算機' })).toBeDefined();
+  });
+
   it('toggles theme between light and dark', () => {
     render(<App />);
     const themeBtn = screen.getByRole('button', { name: /切換深淺模式|Toggle Theme/i });

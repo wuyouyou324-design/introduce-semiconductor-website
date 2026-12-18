@@ -84,6 +84,16 @@ export const translations = {
     searchPlaceholder: '搜尋中文、英文或解釋',
     searchLabel: '搜尋詞彙',
     emptyGlossary: '找不到相關詞彙，試試其他關鍵字。',
+    globalSearchOpen: '全站搜尋',
+    globalSearchInputLabel: '搜尋課程、術語與實驗室',
+    globalSearchPlaceholder: '搜尋課程、術語或實驗室...',
+    globalSearchSuggestions: '熱門實驗室',
+    globalSearchResults: '搜尋結果',
+    globalSearchNoResults: '沒有找到結果，請嘗試其他關鍵字。',
+    globalSearchClose: '關閉搜尋',
+    globalSearchCourse: '課程',
+    globalSearchLab: '實驗室',
+    globalSearchTerm: '術語',
 
     // NotFound
     notFoundTitle: '404 - 找不到頁面',
@@ -213,6 +223,16 @@ export const translations = {
     searchPlaceholder: 'Search Chinese, English, or definition',
     searchLabel: 'Search glossary',
     emptyGlossary: 'No related terms found. Try other keywords.',
+    globalSearchOpen: 'Search',
+    globalSearchInputLabel: 'Search courses, terms, and labs',
+    globalSearchPlaceholder: 'Search courses, terms, or labs...',
+    globalSearchSuggestions: 'Popular labs',
+    globalSearchResults: 'Search results',
+    globalSearchNoResults: 'No results found. Try another keyword.',
+    globalSearchClose: 'Close search',
+    globalSearchCourse: 'Course',
+    globalSearchLab: 'Lab',
+    globalSearchTerm: 'Term',
 
     // NotFound
     notFoundTitle: '404 - Page Not Found',
